@@ -220,7 +220,7 @@ header:after{content:"";position:absolute;z-index:-1;width:420px;height:420px;ri
 header .wrap{max-width:1200px!important;padding:8px 0!important}
 header .tag{display:inline-flex;background:rgba(242,162,58,.1)!important;color:#ffc16c!important;border:1px solid rgba(242,162,58,.35)!important;border-radius:99px;padding:6px 11px;font-size:10px;font-weight:850;letter-spacing:.15em}
 header h1{display:flex;align-items:center;gap:13px;color:#fff!important;font-size:clamp(28px,4.8vw,46px)!important;line-height:1.08;letter-spacing:-.045em!important;font-weight:850!important;max-width:900px;background:none!important;-webkit-text-fill-color:#fff!important}
-header h1:before{content:"P";display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px;margin:0!important;border:1px solid rgba(255,208,140,.55);border-radius:14px;background:linear-gradient(145deg,#ffc36b,#d98124)!important;color:#17120b!important;font-size:28px!important;font-weight:950;letter-spacing:-.06em;box-shadow:0 7px 24px rgba(222,140,39,.24)}
+header h1:before{content:none!important;display:none!important}
 header p{max-width:760px;color:#aeb8c5!important;font-size:15px;line-height:1.65}
 .wrap{position:relative;z-index:1;max-width:1200px!important;padding-top:26px!important}
 .layout{grid-template-columns:258px minmax(0,1fr)!important;gap:22px!important}
@@ -279,7 +279,7 @@ input:focus,textarea:focus,select:focus{border-color:#d9953d!important;box-shado
 @keyframes posterGlow{0%,100%{box-shadow:0 0 0 0 rgba(242,162,58,0)}50%{box-shadow:0 0 0 5px rgba(242,162,58,.08)}}
 nav button.active .nav-icon{animation:posterGlow 3.4s ease-in-out infinite}
 @media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr)!important;gap:15px!important}.sim-layout{grid-template-columns:210px minmax(0,1fr)!important}}
-@media(max-width:760px){header{padding:23px 16px 20px!important}header h1{font-size:clamp(24px,6vw,34px)!important;gap:9px}header h1:before{flex-basis:39px;width:39px;height:39px;font-size:23px!important;border-radius:11px}.wrap{padding:15px 12px 45px!important}.layout{display:flex!important;flex-direction:column!important;gap:13px!important}nav{position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:8px!important}nav button{min-height:43px!important;padding:8px 7px!important;margin:0!important;gap:7px!important;font-size:11px!important}.nav-icon{width:18px!important;height:18px!important;flex-basis:18px!important}.nav-icon svg{width:16px!important;height:16px!important}.panel{padding:16px!important}.card{padding:14px!important}.sim-layout{grid-template-columns:1fr!important}.sim-profile{grid-template-columns:1fr 1fr!important}.sim-chat{min-height:560px}.sim-side{max-height:280px;overflow:auto}#categorybar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){header{padding:23px 16px 20px!important}header h1{font-size:clamp(24px,6vw,34px)!important;gap:9px}header h1:before{content:none!important;display:none!important}.wrap{padding:15px 12px 45px!important}.layout{display:flex!important;flex-direction:column!important;gap:13px!important}nav{position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:8px!important}nav button{min-height:43px!important;padding:8px 7px!important;margin:0!important;gap:7px!important;font-size:11px!important}.nav-icon{width:18px!important;height:18px!important;flex-basis:18px!important}.nav-icon svg{width:16px!important;height:16px!important}.panel{padding:16px!important}.card{padding:14px!important}.sim-layout{grid-template-columns:1fr!important}.sim-profile{grid-template-columns:1fr 1fr!important}.sim-chat{min-height:560px}.sim-side{max-height:280px;overflow:auto}#categorybar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){header h1{align-items:flex-start;font-size:24px!important}.wrap{padding-left:10px!important;padding-right:10px!important}.panel{padding:12px!important}nav button{font-size:10px!important;gap:5px!important;padding:7px 5px!important}.nav-icon{width:16px!important;flex-basis:16px!important}.sim-profile{grid-template-columns:1fr!important}.sim-side #simTickets{grid-template-columns:1fr!important}.academy-kpi{grid-template-columns:1fr 1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style><style id="poster-motion-polish">
@@ -441,7 +441,7 @@ header{padding-top:31px!important;padding-bottom:29px!important;border-bottom:1p
 header:after{opacity:.65}
 header .tag{font-size:10px!important;letter-spacing:.17em!important;color:#f4c47f!important;background:rgba(233,169,77,.075)!important;border-color:rgba(233,169,77,.24)!important}
 header h1{font-size:clamp(27px,4vw,41px)!important;letter-spacing:-.045em!important;max-width:850px}
-header h1:before{width:44px;height:44px;flex-basis:44px;border-radius:13px;background:linear-gradient(145deg,#f8cb82,#d68b32)!important;box-shadow:0 6px 20px rgba(214,139,50,.2)}
+header h1:before{content:none!important;display:none!important}
 header p{font-size:14px!important;color:#aeb7c2!important;max-width:690px;margin-top:8px}
 .wrap{max-width:1240px!important;padding-top:24px!important}
 .layout{grid-template-columns:250px minmax(0,1fr)!important;gap:20px!important;align-items:start}
@@ -485,7 +485,7 @@ button:after,.btn:after{pointer-events:none!important}
  header{padding:22px 15px 19px!important}
  header .wrap{padding:0!important}
  header h1{font-size:clamp(24px,6vw,32px)!important;line-height:1.13!important;gap:10px!important}
- header h1:before{width:38px;height:38px;flex-basis:38px;font-size:22px!important;border-radius:11px}
+ header h1:before{content:none!important;display:none!important}
  header p{font-size:13px!important;line-height:1.55!important}
  .wrap{padding:13px 11px 38px!important}
  .layout{display:flex!important;flex-direction:column!important;gap:12px!important}
@@ -506,7 +506,7 @@ button:after,.btn:after{pointer-events:none!important}
 }
 @media(max-width:390px){
  header h1{font-size:22px!important}
- header h1:before{width:34px;height:34px;flex-basis:34px;font-size:20px!important}
+ header h1:before{content:none!important;display:none!important}
  .wrap{padding-left:9px!important;padding-right:9px!important}
  nav{gap:5px!important;padding:7px!important}
  nav button{font-size:10px!important;padding:7px 5px!important;gap:5px!important}
@@ -592,9 +592,16 @@ html body header .wrap h1{
 #poster-xmas-snow{position:fixed;inset:0;z-index:9980;pointer-events:none;overflow:hidden}
 #poster-xmas-snow .xmas-flake{position:absolute;top:-24px;color:#fff;opacity:.78;text-shadow:0 0 5px rgba(130,180,220,.8);user-select:none;animation:xmasFall linear infinite}
 #poster-xmas-santa{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9970;pointer-events:none;font-size:clamp(38px,6vw,62px);line-height:1;filter:drop-shadow(0 4px 5px rgba(0,0,0,.24));animation:xmasSantaFloat 3.2s ease-in-out infinite}
-#poster-xmas-hat{position:absolute;z-index:10001;width:29px;height:23px;pointer-events:none;transform:rotate(-19deg);transform-origin:bottom center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
-#poster-xmas-hat:before{content:"";position:absolute;left:3px;top:1px;width:20px;height:18px;background:linear-gradient(145deg,#ff6868,#bd1028);clip-path:polygon(0 100%,100% 100%,73% 0);border-radius:4px 10px 0 0}
-#poster-xmas-hat:after{content:"";position:absolute;left:0;bottom:0;width:27px;height:6px;background:#fff;border-radius:8px;box-shadow:17px -13px 0 -1px #fff}
+.poster-logo-mark{position:relative;display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px;margin:0 0 0 2px;border:1px solid rgba(255,208,140,.62);border-radius:14px;background:linear-gradient(145deg,#ffc36b,#d98124);color:#17120b!important;font-size:28px!important;font-weight:950;line-height:1;letter-spacing:-.06em;box-shadow:0 7px 24px rgba(222,140,39,.24);isolation:isolate}
+.poster-title-text{display:inline}
+.poster-santa-hat{position:absolute;z-index:4;left:-5px;top:-13px;width:43px;height:30px;transform:rotate(-24deg);transform-origin:70% 90%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));animation:hatGentleSway 4.8s ease-in-out infinite}
+.poster-santa-hat i{position:absolute;left:7px;top:1px;width:29px;height:24px;background:linear-gradient(145deg,#ff7774 0%,#e52d3d 54%,#a90f27 100%);clip-path:polygon(0 100%,14% 67%,38% 34%,69% 0,77% 57%,100% 100%);border-radius:8px 14px 2px 2px}
+.poster-santa-hat b{position:absolute;left:3px;bottom:1px;width:35px;height:8px;border-radius:9px;background:linear-gradient(180deg,#fff 0%,#e9edf1 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.2)}
+.poster-santa-hat b:after{content:"";position:absolute;right:-5px;top:-20px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e8edf2 72%);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+@keyframes hatGentleSway{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-20deg) translateY(-1px)}}
+@media(max-width:760px){.poster-logo-mark{flex-basis:39px;width:39px;height:39px;font-size:23px!important;border-radius:11px}.poster-santa-hat{left:-5px;top:-11px;transform:rotate(-24deg) scale(.88);transform-origin:70% 90%}}
+@media(max-width:390px){.poster-logo-mark{flex-basis:34px;width:34px;height:34px;font-size:20px!important}.poster-santa-hat{top:-10px;left:-5px;transform:rotate(-24deg) scale(.8);transform-origin:70% 90%}}
+@media(prefers-reduced-motion:reduce){.poster-santa-hat{animation:none!important}}
 @keyframes xmasFall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--x-drift,35px),110vh,0) rotate(360deg)}}
 @keyframes xmasGlow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
 @keyframes xmasSantaFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
@@ -618,10 +625,10 @@ header:after{animation:festiveHalo 12s ease-in-out infinite alternate}
 #knowledgeCategories .kb-category:focus-visible,#knowledgeCategories .kb-category:hover{outline:2px solid #ffd28b;outline-offset:2px}
 .kb-suggestions button{background:#343e4b!important;color:#fff!important;border:1px solid #596779!important;font-weight:700}
 .kb-suggestions button:hover{background:#f2a23a!important;color:#17120a!important}
-@media(max-width:600px){#poster-xmas-garland{height:42px}#poster-xmas-garland .xmas-bulb{width:7px;height:11px;top:15px}#poster-xmas-santa{font-size:39px;right:8px;bottom:8px}#poster-xmas-snow .xmas-flake{opacity:.58}#poster-xmas-hat{width:24px;height:20px;transform:rotate(-19deg) scale(.88)}}
-@media(prefers-reduced-motion:reduce){#poster-xmas-snow .xmas-flake{animation:none;top:12px}#poster-xmas-santa,#poster-xmas-garland .xmas-bulb,header .tag,header:after{animation:none!important}.page:not(.hidden){animation:none!important}button,.btn,.panel,.card{transition:none!important}}
+@media(max-width:600px){#poster-xmas-garland{height:42px}#poster-xmas-garland .xmas-bulb{width:7px;height:11px;top:15px}#poster-xmas-santa{font-size:39px;right:8px;bottom:8px}#poster-xmas-snow .xmas-flake{opacity:.58}}
+@media(prefers-reduced-motion:reduce){#poster-xmas-snow .xmas-flake{animation:none;top:12px}#poster-xmas-santa,#poster-xmas-garland .xmas-bulb,header:after{animation:none!important}.page:not(.hidden){animation:none!important}button,.btn,.panel,.card{transition:none!important}}
 </style></head><body>
-<header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" aria-hidden="true">P<span class="poster-santa-hat"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
@@ -1212,9 +1219,9 @@ function academyInitModules(){initKnowledge();academyRenderParallel();academyRen
 academyInitModules();
 academyRefreshExamGate();
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
-</script><script id="poster-christmas-theme-v3-script">
+</script><script id="poster-christmas-theme-v4-script">
 (function(){
- if(window.__posterChristmasV3)return;window.__posterChristmasV3=true;
+ if(window.__posterChristmasV4)return;window.__posterChristmasV4=true;
  function startChristmas(){
   if(!document.body)return;
   var garland=document.createElement('div');garland.id='poster-xmas-garland';garland.setAttribute('aria-hidden','true');
@@ -1225,19 +1232,7 @@ function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHear
   var count=mobile?22:42;
   for(var j=0;j<count;j++){var flake=document.createElement('span');flake.className='xmas-flake';flake.textContent=j%4===0?'❄':(j%3===0?'✻':'·');flake.style.left=(Math.random()*100)+'%';flake.style.fontSize=(9+Math.random()*14)+'px';flake.style.animationDuration=(8+Math.random()*13)+'s';flake.style.animationDelay=(-Math.random()*20)+'s';flake.style.setProperty('--x-drift',(-55+Math.random()*110)+'px');snow.appendChild(flake);}
   var santa=document.createElement('div');santa.id='poster-xmas-santa';santa.setAttribute('aria-hidden','true');santa.textContent='🎅';
-  var hat=document.createElement('div');hat.id='poster-xmas-hat';hat.setAttribute('aria-hidden','true');
-  document.body.appendChild(snow);document.body.appendChild(garland);document.body.appendChild(santa);document.body.appendChild(hat);
-  function positionHat(){
-   var heading=document.querySelector('header h1');if(!heading)return;
-   var range=document.createRange();range.setStart(heading.firstChild||heading,0);range.setEnd(heading.firstChild||heading,1);
-   var rect=range.getBoundingClientRect();if(!rect.width||!rect.height)return;
-   hat.style.left=(window.pageXOffset+rect.left-5)+'px';
-   hat.style.top=(window.pageYOffset+rect.top-17)+'px';
-  }
-  positionHat();
-  window.addEventListener('resize',positionHat);
-  window.addEventListener('scroll',positionHat,{passive:true});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(positionHat);
+  document.body.appendChild(snow);document.body.appendChild(garland);document.body.appendChild(santa);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startChristmas,{once:true});else startChristmas();
 })();
