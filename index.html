@@ -1292,18 +1292,7 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localSto
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'<script id="poster-extra-christmas-decor-script">
-(function(){
- function addAcademyChristmasDecor(){
-  if(!document.body||document.getElementById('poster-xmas-decor'))return;
-  var layer=document.createElement('div');layer.id='poster-xmas-decor';layer.setAttribute('aria-hidden','true');
-  ['ornament-left','ornament-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-ornament '+cls;layer.appendChild(item);});
-  ['sparkle-left','sparkle-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-side-sparkle '+cls;item.textContent='✧';layer.appendChild(item);});
-  document.body.appendChild(layer);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAcademyChristmasDecor,{once:true});else addAcademyChristmasDecor();
-})();
-</script>
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'
 </body></html>');
   w.document.close();
   w.focus();
@@ -1425,4 +1414,16 @@ function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHear
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startChristmas,{once:true});else startChristmas();
 })();
-</script></body></html>
+</script><script id="poster-extra-christmas-decor-script">
+(function(){
+ function addAcademyChristmasDecor(){
+  if(!document.body||document.getElementById('poster-xmas-decor'))return;
+  var layer=document.createElement('div');layer.id='poster-xmas-decor';layer.setAttribute('aria-hidden','true');
+  ['ornament-left','ornament-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-ornament '+cls;layer.appendChild(item);});
+  ['sparkle-left','sparkle-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-side-sparkle '+cls;item.textContent='✧';layer.appendChild(item);});
+  document.body.appendChild(layer);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAcademyChristmasDecor,{once:true});else addAcademyChristmasDecor();
+})();
+</script>
+</body></html>
