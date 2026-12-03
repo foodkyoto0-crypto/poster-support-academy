@@ -264,6 +264,39 @@ nav button.active .nav-icon{animation:posterGlow 3.4s ease-in-out infinite}
 @media(max-width:760px){header{padding:23px 16px 20px!important}header h1{font-size:clamp(24px,6vw,34px)!important;gap:9px}header h1:before{flex-basis:39px;width:39px;height:39px;font-size:23px!important;border-radius:11px}.wrap{padding:15px 12px 45px!important}.layout{display:flex!important;flex-direction:column!important;gap:13px!important}nav{position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:8px!important}nav button{min-height:43px!important;padding:8px 7px!important;margin:0!important;gap:7px!important;font-size:11px!important}.nav-icon{width:18px!important;height:18px!important;flex-basis:18px!important}.nav-icon svg{width:16px!important;height:16px!important}.panel{padding:16px!important}.card{padding:14px!important}.sim-layout{grid-template-columns:1fr!important}.sim-profile{grid-template-columns:1fr 1fr!important}.sim-chat{min-height:560px}.sim-side{max-height:280px;overflow:auto}#categorybar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:420px){header h1{align-items:flex-start;font-size:24px!important}.wrap{padding-left:10px!important;padding-right:10px!important}.panel{padding:12px!important}nav button{font-size:10px!important;gap:5px!important;padding:7px 5px!important}.nav-icon{width:16px!important;flex-basis:16px!important}.sim-profile{grid-template-columns:1fr!important}.sim-side #simTickets{grid-template-columns:1fr!important}.academy-kpi{grid-template-columns:1fr 1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style><style id="poster-motion-polish">
+/* Premium micro-interactions: every control gets a responsive tactile animation */
+header .tag{position:relative;display:inline-flex;align-items:center;margin:0 0 15px!important;padding:6px 12px!important;transform:translateY(-5px);animation:tagArrive .65s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 5px 20px rgba(242,162,58,.08)}
+header h1{margin-top:0!important;margin-bottom:10px!important}
+button,.btn,a.btn{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);-webkit-tap-highlight-color:transparent}
+button:after,.btn:after,a.btn:after{content:"";position:absolute;inset:-2px auto -2px -65%;width:42%;pointer-events:none;z-index:0;opacity:0;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent)}
+button:not(:disabled):hover:after,.btn:hover:after,a.btn:hover:after{opacity:1;animation:buttonShine .8s ease}
+button:not(:disabled):active,.btn:active,a.btn:active{transform:translateY(1px) scale(.975)!important;filter:brightness(.94);transition-duration:.07s!important}
+button:focus-visible,.btn:focus-visible,a.btn:focus-visible{outline:2px solid #ffd18b!important;outline-offset:3px;box-shadow:0 0 0 5px rgba(242,162,58,.15)!important}
+nav button{overflow:hidden}
+nav button:after{inset:0;width:auto;transform:none;background:linear-gradient(100deg,transparent,rgba(242,162,58,.12),transparent);opacity:0}
+nav button:not(:disabled):hover:after{animation:navSweep .7s ease;opacity:1}
+nav button:not(:disabled):active{transform:scale(.985)!important}
+nav button.active{animation:navSelected .35s ease both}
+nav button.active .nav-icon{animation:iconFloat 2.8s ease-in-out infinite}
+.card,.question,.sim-ticket,.academy-ticket,.quiz-progress-info{transition:transform .24s cubic-bezier(.2,.75,.25,1),border-color .24s,box-shadow .24s!important}
+.card:hover,.question:hover{transform:translateY(-3px)}
+.sim-ticket:not(.active):hover,.academy-ticket:not(.active):hover{transform:translateX(3px)}
+.option,.academy-choice{transition:transform .16s ease,background .2s,border-color .2s,box-shadow .2s!important}
+.option:not(:disabled):hover,.academy-choice:not(:disabled):hover{transform:translateX(3px);box-shadow:0 5px 15px rgba(0,0,0,.18)}
+.option:not(:disabled):active,.academy-choice:not(:disabled):active{transform:scale(.99)}
+input,textarea,select{transition:border-color .2s,box-shadow .2s,background .2s!important}
+input:focus,textarea:focus,select:focus{transform:translateY(-1px)}
+.tag{transition:transform .2s,box-shadow .2s}
+.tag:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(242,162,58,.13)}
+@keyframes buttonShine{0%{left:-65%}100%{left:135%}}
+@keyframes navSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes tagArrive{0%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:translateY(-5px)}}
+@keyframes navSelected{0%{transform:scale(.985)}65%{transform:scale(1.012)}100%{transform:scale(1)}}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(hover:none){button:after,.btn:after,a.btn:after{display:none}.card:hover,.question:hover{transform:none}.option:not(:disabled):hover,.academy-choice:not(:disabled):hover{transform:none}}
+@media(max-width:760px){header .tag{margin-bottom:13px!important;transform:translateY(-4px)}header h1{margin-top:0!important;line-height:1.14!important}}
+@media(prefers-reduced-motion:reduce){header .tag,nav button.active,.nav-icon{animation:none!important}button,.btn,a.btn,.card,.question,.sim-ticket,.academy-ticket,.option,.academy-choice{transition:none!important}button:after,.btn:after,a.btn:after{display:none!important}}
 </style></head><body>
 <header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
