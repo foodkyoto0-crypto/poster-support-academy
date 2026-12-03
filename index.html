@@ -1442,7 +1442,39 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localSto
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n
+<style id="poster-extra-header-hats">
+header .wrap{position:relative}
+.poster-header-hat{position:absolute;z-index:5;top:-23px;width:29px;height:27px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.38));animation:headerHatFloat 5s ease-in-out infinite}
+.poster-header-hat:before{content:"";position:absolute;left:4px;top:0;width:22px;height:22px;background:linear-gradient(135deg,#ff8580 0%,#e52e3e 58%,#a90f27 100%);clip-path:polygon(0 100%,15% 62%,43% 28%,77% 0,80% 57%,100% 100%);border-radius:7px 10px 2px 2px}
+.poster-header-hat:after{content:"";position:absolute;left:1px;bottom:1px;width:27px;height:7px;border-radius:9px;background:linear-gradient(180deg,#fff,#e3e8ee);box-shadow:0 1px 2px #0005}
+.poster-header-hat i{position:absolute;right:0;top:-2px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e6eaf0 75%);z-index:2}
+.poster-header-hat.hat-one{left:72%;transform:rotate(13deg)}
+.poster-header-hat.hat-two{left:89%;top:-17px;transform:rotate(-12deg) scale(.82);animation-delay:-2.2s}
+@keyframes headerHatFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+#goldenHeartWelcome .golden-welcome-card{padding-bottom:48px}
+#goldenHeartWelcome .golden-xmas-trees{position:absolute;z-index:1;left:18px;right:18px;top:29px;display:flex;justify-content:space-between;pointer-events:none;font-size:20px;line-height:1}
+#goldenHeartWelcome .golden-xmas-bottom{position:absolute;left:0;right:0;bottom:9px;text-align:center;pointer-events:none;font-size:17px;letter-spacing:13px;opacity:.95}
+@media(max-width:600px){.poster-header-hat{top:-17px;transform:scale(.82)}.poster-header-hat.hat-one{left:76%}.poster-header-hat.hat-two{left:91%;top:-13px}#goldenHeartWelcome .golden-welcome-card{padding-bottom:45px}#goldenHeartWelcome .golden-xmas-trees{top:27px;font-size:17px}}
+</style>
+<script id="poster-extra-header-hats-script">
+(function(){
+ function addSeasonalTouches(){
+  var headerWrap=document.querySelector('header .wrap');
+  if(headerWrap&&!headerWrap.querySelector('.poster-header-hat')){
+   ['hat-one','hat-two'].forEach(function(cls){var hat=document.createElement('span');hat.className='poster-header-hat '+cls;hat.setAttribute('aria-hidden','true');var pom=document.createElement('i');hat.appendChild(pom);headerWrap.appendChild(hat);});
+  }
+  var card=document.querySelector('#goldenHeartWelcome .golden-welcome-card');
+  if(card&&!card.querySelector('.golden-xmas-trees')){
+   var trees=document.createElement('div');trees.className='golden-xmas-trees';trees.setAttribute('aria-hidden','true');trees.innerHTML='<span>🎄</span><span>🎄</span>';card.appendChild(trees);
+   var bottom=document.createElement('div');bottom.className='golden-xmas-bottom';bottom.setAttribute('aria-hidden','true');bottom.textContent='🎄 ✨ 🎄';card.appendChild(bottom);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSeasonalTouches,{once:true});else addSeasonalTouches();
+})();
+</script>
+
+</body></html>');
   w.document.close();
   w.focus();
   w.print();
