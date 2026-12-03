@@ -580,7 +580,7 @@ html body header .wrap h1{
 @media(prefers-reduced-motion:reduce){#goldenHeartWelcome{animation:none}}
 </style>
 </head><body>
-<header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1><span class="xmas-p">P</span>oster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
@@ -1110,7 +1110,62 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localSto
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'</body></html>');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'
+<style id="poster-christmas-mode">
+/* FESTIVE WINTER MODE — decorative layer only; keeps all academy controls intact */
+:root{--xmas-red:#d94b55;--xmas-green:#2e9b70;--xmas-gold:#ffd779}
+header{position:relative;isolation:isolate}
+header:before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:19px;pointer-events:none;background:
+radial-gradient(circle at 2% 8px,#ffe7a0 0 3px,transparent 4px),
+radial-gradient(circle at 8% 13px,#ff6875 0 3px,transparent 4px),
+radial-gradient(circle at 14% 8px,#8de6b5 0 3px,transparent 4px),
+radial-gradient(circle at 20% 13px,#9fd9ff 0 3px,transparent 4px),
+radial-gradient(circle at 26% 8px,#ffe7a0 0 3px,transparent 4px),
+radial-gradient(circle at 32% 13px,#ff6875 0 3px,transparent 4px),
+radial-gradient(circle at 38% 8px,#8de6b5 0 3px,transparent 4px),
+radial-gradient(circle at 44% 13px,#9fd9ff 0 3px,transparent 4px),
+radial-gradient(circle at 50% 8px,#ffe7a0 0 3px,transparent 4px),
+radial-gradient(circle at 56% 13px,#ff6875 0 3px,transparent 4px),
+radial-gradient(circle at 62% 8px,#8de6b5 0 3px,transparent 4px),
+radial-gradient(circle at 68% 13px,#9fd9ff 0 3px,transparent 4px),
+radial-gradient(circle at 74% 8px,#ffe7a0 0 3px,transparent 4px),
+radial-gradient(circle at 80% 13px,#ff6875 0 3px,transparent 4px),
+radial-gradient(circle at 86% 8px,#8de6b5 0 3px,transparent 4px),
+radial-gradient(circle at 92% 13px,#9fd9ff 0 3px,transparent 4px),
+radial-gradient(circle at 98% 8px,#ffe7a0 0 3px,transparent 4px);
+filter:drop-shadow(0 0 5px rgba(255,220,130,.55))}
+header:after{content:"";position:absolute;z-index:1;left:0;right:0;top:18px;height:12px;pointer-events:none;border-top:2px solid rgba(255,225,160,.5);border-radius:0 0 50% 50%}
+.xmas-p{position:relative;display:inline-block;color:inherit;text-shadow:0 0 13px rgba(255,215,121,.35)}
+.xmas-p:before{content:"";position:absolute;z-index:3;width:0;height:0;left:1px;top:-.36em;border-left:.42em solid transparent;border-right:.42em solid transparent;border-bottom:.75em solid #d94350;transform:rotate(9deg);filter:drop-shadow(0 0 4px rgba(255,90,100,.65))}
+.xmas-p:after{content:"";position:absolute;z-index:4;width:.28em;height:.28em;left:.65em;top:-.43em;border-radius:50%;background:#fff7e8;box-shadow:0 .46em 0 .06em #fff7e8,0 .46em 7px 2px rgba(255,255,255,.7)}
+#poster-xmas-snow{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.poster-xmas-flake{position:absolute;top:-24px;color:#fff;font-family:Arial,sans-serif;opacity:.82;text-shadow:0 0 8px rgba(180,220,255,.8);animation:posterXmasFall linear infinite}
+@keyframes posterXmasFall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.85}88%{opacity:.72}100%{transform:translate3d(var(--drift),108vh,0) rotate(300deg);opacity:0}}
+#poster-xmas-santa{position:fixed;right:17px;bottom:16px;z-index:41;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#253c39,#101a20);border:1px solid rgba(255,215,121,.6);box-shadow:0 0 0 4px rgba(255,255,255,.04),0 0 24px rgba(255,70,85,.22),0 10px 28px rgba(0,0,0,.35);pointer-events:none;animation:posterSantaGlow 2.8s ease-in-out infinite}
+#poster-xmas-santa:before{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,215,121,.32);border-radius:50%;animation:posterSantaRing 4s linear infinite}
+@keyframes posterSantaGlow{50%{filter:brightness(1.22);box-shadow:0 0 0 4px rgba(255,255,255,.05),0 0 30px rgba(255,70,85,.4),0 10px 28px rgba(0,0,0,.35)}}
+@keyframes posterSantaRing{to{transform:rotate(360deg)}}
+.xmas-tag{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:6px 11px;border:1px solid rgba(255,215,121,.27);border-radius:999px;background:rgba(30,95,70,.24);color:#ffe6a8;font-size:12px;letter-spacing:.04em}
+@media(max-width:520px){#poster-xmas-santa{width:48px;height:48px;font-size:27px;right:10px;bottom:10px}.poster-xmas-flake{font-size:12px!important}header:before{height:16px}}
+@media(prefers-reduced-motion:reduce){.poster-xmas-flake,#poster-xmas-santa:before,#poster-xmas-santa{animation:none!important}}
+</style>
+<script id="poster-christmas-script">
+(function(){
+ if(document.getElementById('poster-xmas-snow'))return;
+ var layer=document.createElement('div');layer.id='poster-xmas-snow';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+ var symbols=['❄','❅','❆','✧'];
+ for(var i=0;i<34;i++){
+  var f=document.createElement('span');f.className='poster-xmas-flake';f.textContent=symbols[i%symbols.length];
+  f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*13)+'px';
+  f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';
+  f.style.setProperty('--drift',(Math.random()*100-50)+'px');layer.appendChild(f);
+ }
+ var santa=document.createElement('div');santa.id='poster-xmas-santa';santa.textContent='🎅';santa.setAttribute('aria-label','Новорічний декор');document.body.appendChild(santa);
+ var header=document.querySelector('header .wrap');
+ if(header&&!header.querySelector('.xmas-tag')){var tag=document.createElement('div');tag.className='xmas-tag';tag.textContent='✦ Зимова святкова атмосфера ✦';header.appendChild(tag);}
+})();
+</script>
+</body></html>');
   w.document.close();
   w.focus();
   w.print();
