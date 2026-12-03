@@ -1154,7 +1154,7 @@ header:after{content:"";position:absolute;z-index:1;left:0;right:0;top:18px;heig
  if(document.getElementById('poster-xmas-snow'))return;
  var layer=document.createElement('div');layer.id='poster-xmas-snow';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
  var symbols=['❄','❅','❆','✧'];
- for(var i=0;i<34;i++){
+ for(var i=0;i<(window.matchMedia&&window.matchMedia("(max-width: 600px)").matches?14:22);i++){
   var f=document.createElement('span');f.className='poster-xmas-flake';f.textContent=symbols[i%symbols.length];
   f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*13)+'px';
   f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';
@@ -1165,6 +1165,37 @@ header:after{content:"";position:absolute;z-index:1;left:0;right:0;top:18px;heig
  if(header&&!header.querySelector('.xmas-tag')){var tag=document.createElement('div');tag.className='xmas-tag';tag.textContent='✦ Зимова святкова атмосфера ✦';header.appendChild(tag);}
 })();
 </script>
+
+<style id="poster-christmas-stability-fix">
+/* Stability patch: keep seasonal effects behind the app and center the welcome dialog */
+#goldenHeartWelcome{
+ position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100%!important;height:100%!important;min-height:100vh;min-height:100dvh;
+ margin:0!important;padding:16px!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ transform:none!important;z-index:100000!important;overflow-y:auto!important;
+}
+#goldenHeartWelcome .golden-welcome-card{
+ position:relative!important;inset:auto!important;float:none!important;
+ flex:0 1 520px!important;width:min(520px,100%)!important;max-width:520px!important;
+ min-width:0!important;max-height:calc(100dvh - 32px)!important;
+ margin:auto!important;box-sizing:border-box!important;transform:none!important;
+}
+#poster-xmas-snow{z-index:8!important;contain:strict!important}
+.poster-xmas-flake{will-change:transform;filter:none!important}
+#poster-xmas-santa{z-index:9!important;right:max(10px,env(safe-area-inset-right))!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
+header{isolation:isolate}
+header .wrap{position:relative;z-index:3}
+@media(max-width:600px){
+ #goldenHeartWelcome{padding:12px!important}
+ #goldenHeartWelcome .golden-welcome-card{flex-basis:auto!important;width:100%!important;max-width:460px!important;max-height:calc(100dvh - 24px)!important;padding:24px 19px!important}
+ #poster-xmas-santa{width:42px!important;height:42px!important;font-size:24px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #poster-xmas-snow{display:none!important}
+ #poster-xmas-santa,#poster-xmas-santa:before{animation:none!important}
+}
+</style>
 </body></html>');
   w.document.close();
   w.focus();
