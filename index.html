@@ -825,6 +825,17 @@ header p:after{content:"  ✧";color:#e8bd79;font-style:normal}
  .poster-logo-mark>.poster-santa-hat{left:3px!important;top:-3px!important;transform:rotate(-13deg) scale(.84)!important}
 }
 @media(prefers-reduced-motion:reduce){.poster-logo-mark>.poster-santa-hat{animation:none!important}}
+/* Tailored Santa beanie: shaped around the top of the P instead of pasted above it */
+.poster-logo-mark{position:relative!important;overflow:visible!important;isolation:isolate!important}
+.poster-logo-letter{position:relative!important;z-index:1!important;display:block!important}
+.poster-logo-mark>.poster-santa-hat{display:block!important;position:absolute!important;left:7px!important;top:-5px!important;width:34px!important;height:29px!important;z-index:3!important;pointer-events:none!important;transform:rotate(-13deg)!important;transform-origin:54% 88%!important;animation:none!important;filter:drop-shadow(0 2px 2px rgba(44,12,15,.42))!important}
+.poster-logo-mark>.poster-santa-hat i{position:absolute!important;left:5px!important;top:0!important;width:27px!important;height:25px!important;border-radius:58% 48% 20% 18%!important;clip-path:none!important;background:radial-gradient(ellipse at 28% 20%,rgba(255,255,255,.48),transparent 32%),linear-gradient(112deg,#ff7778 0%,#ef3e4b 36%,#c91d32 72%,#941329 100%)!important;box-shadow:inset 2px 1px 3px rgba(255,255,255,.28),inset -3px -3px 5px rgba(75,0,12,.24),0 2px 3px rgba(50,0,8,.24)!important}
+.poster-logo-mark>.poster-santa-hat i:before{content:"";position:absolute;left:5px;top:3px;width:5px;height:15px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.32),transparent);transform:rotate(13deg)}
+.poster-logo-mark>.poster-santa-hat b{position:absolute!important;left:2px!important;bottom:2px!important;width:31px!important;height:8px!important;border-radius:8px!important;background:linear-gradient(180deg,#fff 0%,#f4f5f6 36%,#d8dce1 100%)!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.95),inset 0 -2px 2px rgba(132,139,150,.25),0 2px 3px rgba(0,0,0,.25)!important}
+.poster-logo-mark>.poster-santa-hat b:after{content:"";position:absolute!important;right:-4px!important;top:-21px!important;width:10px!important;height:10px!important;border-radius:50%!important;background:radial-gradient(circle at 32% 25%,#fff 0%,#f3f4f6 38%,#cdd2d9 100%)!important;box-shadow:inset -1px -1px 2px rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.24)!important}
+@media(max-width:760px){.poster-logo-mark>.poster-santa-hat{left:5px!important;top:-4px!important;transform:rotate(-13deg) scale(.91)!important}}
+@media(max-width:390px){.poster-logo-mark>.poster-santa-hat{left:3px!important;top:-3px!important;transform:rotate(-13deg) scale(.84)!important}}
+@media(prefers-reduced-motion:reduce){.poster-logo-mark>.poster-santa-hat{animation:none!important}}
 </style>
 </head><body>
 <header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b><span class="poster-santa-hat" aria-hidden="true"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
