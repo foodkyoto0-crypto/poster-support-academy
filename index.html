@@ -297,7 +297,113 @@ input:focus,textarea:focus,select:focus{transform:translateY(-1px)}
 @media(hover:none){button:after,.btn:after,a.btn:after{display:none}.card:hover,.question:hover{transform:none}.option:not(:disabled):hover,.academy-choice:not(:disabled):hover{transform:none}}
 @media(max-width:760px){header .tag{margin-bottom:13px!important;transform:translateY(-4px)}header h1{margin-top:0!important;line-height:1.14!important}}
 @media(prefers-reduced-motion:reduce){header .tag,nav button.active,.nav-icon{animation:none!important}button,.btn,a.btn,.card,.question,.sim-ticket,.academy-ticket,.option,.academy-choice{transition:none!important}button:after,.btn:after,a.btn:after{display:none!important}}
-</style></head><body>
+</style>
+<style id="poster-luxury-visual-refresh">
+:root{
+ --bg:#080b12;--panel:#111722;--panel2:#171f2c;--text:#f5f0e7;--muted:#a7a094;
+ --accent:#e7ad55;--good:#70d6a5;--bad:#ff8791;--line:rgba(222,174,101,.19);
+ --poster-gold:#e7ad55;--poster-gold-light:#ffe0a3;--poster-shadow:0 18px 55px rgba(0,0,0,.28)
+}
+html{scroll-behavior:smooth;background:#080b12}
+body{
+ background:
+  radial-gradient(ellipse at 12% -8%,rgba(174,112,43,.19),transparent 34%),
+  radial-gradient(ellipse at 92% 12%,rgba(52,83,105,.16),transparent 31%),
+  radial-gradient(ellipse at 50% 100%,rgba(115,73,31,.10),transparent 38%),
+  linear-gradient(145deg,#080b12 0%,#0d121b 48%,#090d14 100%);
+ background-attachment:fixed;color:#f5f0e7
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(115deg,rgba(20,24,30,.98),rgba(13,19,27,.95) 58%,rgba(37,27,18,.94));
+ border-bottom:1px solid rgba(231,173,85,.3);
+ box-shadow:0 14px 50px rgba(0,0,0,.28)
+}
+header:before{content:"";position:absolute;z-index:-1;width:460px;height:260px;right:-90px;top:-145px;border-radius:50%;background:radial-gradient(circle,rgba(230,166,79,.22),rgba(230,166,79,.04) 48%,transparent 72%);filter:blur(8px);animation:posterGlowDrift 9s ease-in-out infinite alternate}
+header:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,205,129,.8),transparent);opacity:.75}
+header .wrap{position:relative}
+header .tag{border:1px solid rgba(231,173,85,.52)!important;background:linear-gradient(110deg,rgba(231,173,85,.16),rgba(231,173,85,.045))!important;color:#f6ca83!important;letter-spacing:1.6px;font-weight:800;box-shadow:0 0 24px rgba(231,173,85,.09),inset 0 1px rgba(255,255,255,.08)}
+header h1{letter-spacing:-1.35px;text-wrap:balance;text-shadow:0 5px 30px rgba(0,0,0,.38)}
+header p{max-width:760px;color:#bdb6a9!important}
+.wrap{max-width:1200px}
+.layout{gap:22px}
+nav,.panel,.card{
+ background:linear-gradient(145deg,rgba(21,28,39,.96),rgba(14,20,29,.96));
+ border:1px solid rgba(220,174,107,.15);
+ box-shadow:var(--poster-shadow),inset 0 1px rgba(255,255,255,.035)
+}
+nav{padding:13px;border-radius:19px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav button{
+ position:relative;margin:3px 0;padding:11px 12px 11px 15px;border:1px solid transparent;
+ border-radius:11px;color:#c9c4b9;letter-spacing:.05px;transition:all .24s cubic-bezier(.2,.8,.2,1)!important
+}
+nav button:before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:2px;border-radius:4px;background:var(--poster-gold);opacity:0;transform:scaleY(.4);transition:all .25s}
+nav button.active{
+ color:#ffe0a3!important;background:linear-gradient(100deg,rgba(231,173,85,.17),rgba(231,173,85,.045))!important;
+ border-color:rgba(231,173,85,.23)!important;box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 18px rgba(0,0,0,.16)
+}
+nav button.active:before{opacity:1;transform:scaleY(1)}
+nav button:not(.active):hover{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.07);color:#fff!important;transform:translateX(3px)}
+.panel{border-radius:21px;padding:clamp(18px,3vw,28px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,215,157,.3),transparent);pointer-events:none}
+.panel>h2:first-child,.panel>div>h2:first-child{color:#f8e7c9;letter-spacing:-.55px}
+h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.45px}
+h3{color:#f0c985!important}
+.card{border-radius:16px;position:relative;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s!important}
+.card:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:2px;background:linear-gradient(180deg,transparent,rgba(231,173,85,.5),transparent);opacity:.65}
+.card:hover{border-color:rgba(231,173,85,.32);box-shadow:0 20px 45px rgba(0,0,0,.3),0 0 24px rgba(231,173,85,.045)!important;transform:translateY(-3px)}
+.question{background:linear-gradient(145deg,#151e2b,#101722);border-color:rgba(220,174,107,.18);border-radius:16px;box-shadow:0 9px 25px rgba(0,0,0,.14)}
+button,.btn,a.btn{
+ background:linear-gradient(115deg,#d69a43,#f0c276 52%,#c88734);
+ color:#1a1711;border:1px solid rgba(255,224,163,.42);border-radius:11px;
+ box-shadow:0 7px 20px rgba(190,127,47,.16),inset 0 1px rgba(255,255,255,.38);
+ font-weight:800;letter-spacing:.1px;transition:transform .2s,filter .2s,box-shadow .2s!important
+}
+button:hover:not(:disabled),.btn:hover:not(:disabled),a.btn:hover{filter:brightness(1.09);box-shadow:0 10px 27px rgba(190,127,47,.25),inset 0 1px rgba(255,255,255,.45)}
+button.secondary{background:linear-gradient(145deg,#283342,#1b2532);color:#e8dfd0;border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px rgba(255,255,255,.06)}
+button:disabled{filter:saturate(.35);box-shadow:none}
+.option,.academy-choice,.sim-ticket{
+ background:linear-gradient(110deg,#202b39,#192330);border:1px solid rgba(203,183,151,.15);border-radius:12px;color:#eee7dc
+}
+.option:not(:disabled):hover,.academy-choice:not(:disabled):hover{border-color:rgba(231,173,85,.5);background:linear-gradient(110deg,#2a3542,#202b36);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.option.correct,.academy-choice.correct{background:linear-gradient(110deg,rgba(31,99,72,.45),rgba(19,56,46,.7));border-color:rgba(112,214,165,.55)}
+.option.wrong,.academy-choice.wrong{background:linear-gradient(110deg,rgba(120,43,54,.4),rgba(61,29,37,.7));border-color:rgba(255,135,145,.55)}
+input,textarea,select{background:#0c121b!important;border:1px solid rgba(206,179,139,.24)!important;color:#f5f0e7!important;border-radius:11px!important}
+input:focus,textarea:focus,select:focus{border-color:rgba(231,173,85,.75)!important;box-shadow:0 0 0 3px rgba(231,173,85,.11),0 8px 22px rgba(0,0,0,.18)!important}
+.tag{background:rgba(231,173,85,.08);border-color:rgba(231,173,85,.3);color:#f0c985}
+.progress,.quiz-progress-track{background:#29303a!important;border:1px solid rgba(255,255,255,.055);border-radius:99px;overflow:hidden}
+.progress span,.quiz-progress-fill{background:linear-gradient(90deg,#a86c2b,#e5ae59,#ffe0a3)!important;box-shadow:0 0 14px rgba(231,173,85,.35);position:relative}
+.progress span:after,.quiz-progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);animation:progressGleam 2.8s linear infinite}
+.sim-top,.sim-side,.sim-chat,.sim-profile{background:linear-gradient(145deg,#151e2a,#101722)!important;border-color:rgba(220,174,107,.18)!important;border-radius:15px}
+.sim-chat-head{background:linear-gradient(100deg,#202b39,#17212d)!important}
+.sim-ticket.active,.sim-ticket:hover{border-color:rgba(231,173,85,.55)!important;background:linear-gradient(100deg,rgba(231,173,85,.14),rgba(231,173,85,.045))!important}
+.sim-msg.manager{background:linear-gradient(135deg,#75512c,#49351f)!important;border-color:rgba(231,173,85,.35)!important;color:#fff3df}
+.sim-msg.client{background:#202a36!important;border-color:rgba(255,255,255,.09)!important}
+.academy-term{background:linear-gradient(120deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid rgba(220,174,107,.13);border-radius:13px;padding:14px;margin:9px 0;transition:all .22s}
+.academy-term:hover{border-color:rgba(231,173,85,.42);transform:translateY(-2px);background:rgba(231,173,85,.055)}
+a{color:#f0c985}
+::selection{background:rgba(231,173,85,.35);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0b1017}
+::-webkit-scrollbar-thumb{background:linear-gradient(#9a6b35,#574127);border:2px solid #0b1017;border-radius:99px}
+.page{animation:pageReveal .48s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageReveal{from{opacity:0;transform:translateY(12px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes posterGlowDrift{from{transform:translate3d(0,0,0) scale(.92);opacity:.7}to{transform:translate3d(-38px,28px,0) scale(1.12);opacity:1}}
+@keyframes progressGleam{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@media(max-width:760px){
+ body{background-attachment:scroll}
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ nav button{font-size:12px;line-height:1.3;min-width:0;padding:10px 8px}
+ .panel{border-radius:17px;padding:17px}
+ header h1{letter-spacing:-.8px}
+ .sim-layout{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head><body>
 <header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="manager">📊 Кабінет керівника</button>
