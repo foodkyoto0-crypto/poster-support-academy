@@ -579,7 +579,8 @@ html body header .wrap h1{
 @media(max-width:480px){#goldenHeartWelcome{padding:13px}#goldenHeartWelcome .golden-welcome-card{padding:25px 20px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){#goldenHeartWelcome{animation:none}}
 </style>
-<style id="poster-christmas-theme-v2">
+<style id="poster-christmas-theme-v3">
+/* Festive decorations stay fixed and never change the page layout */
 #poster-xmas-garland{position:fixed;inset:0 0 auto;height:54px;z-index:9990;pointer-events:none;overflow:visible}
 #poster-xmas-garland .xmas-wire{position:absolute;left:-2%;top:-19px;width:104%;height:48px;border-bottom:2px solid rgba(35,55,42,.78);border-radius:0 0 50% 50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
 #poster-xmas-garland .xmas-bulb{position:absolute;top:18px;width:10px;height:15px;border-radius:50%;transform:translateX(-50%);animation:xmasGlow 1.8s ease-in-out infinite alternate;box-shadow:0 0 7px currentColor,0 0 14px currentColor}
@@ -591,14 +592,34 @@ html body header .wrap h1{
 #poster-xmas-snow{position:fixed;inset:0;z-index:9980;pointer-events:none;overflow:hidden}
 #poster-xmas-snow .xmas-flake{position:absolute;top:-24px;color:#fff;opacity:.78;text-shadow:0 0 5px rgba(130,180,220,.8);user-select:none;animation:xmasFall linear infinite}
 #poster-xmas-santa{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9970;pointer-events:none;font-size:clamp(38px,6vw,62px);line-height:1;filter:drop-shadow(0 4px 5px rgba(0,0,0,.24));animation:xmasSantaFloat 3.2s ease-in-out infinite}
-.xmas-hat-p{position:relative;display:inline-block!important;isolation:isolate}
-.xmas-hat-p:before{content:"";position:absolute;z-index:2;width:.68em;height:.42em;left:.02em;top:-.27em;background:linear-gradient(145deg,#ff5555,#b90920);border-radius:85% 10% 0 0;transform:rotate(-23deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.xmas-hat-p:after{content:"";position:absolute;z-index:3;width:.72em;height:.13em;left:-.01em;top:.055em;background:#fff;border-radius:9px;transform:rotate(-8deg);box-shadow:.43em -.31em 0 -.005em #fff}
+#poster-xmas-hat{position:absolute;z-index:10001;width:29px;height:23px;pointer-events:none;transform:rotate(-19deg);transform-origin:bottom center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+#poster-xmas-hat:before{content:"";position:absolute;left:3px;top:1px;width:20px;height:18px;background:linear-gradient(145deg,#ff6868,#bd1028);clip-path:polygon(0 100%,100% 100%,73% 0);border-radius:4px 10px 0 0}
+#poster-xmas-hat:after{content:"";position:absolute;left:0;bottom:0;width:27px;height:6px;background:#fff;border-radius:8px;box-shadow:17px -13px 0 -1px #fff}
 @keyframes xmasFall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--x-drift,35px),110vh,0) rotate(360deg)}}
 @keyframes xmasGlow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
 @keyframes xmasSantaFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
-@media(max-width:600px){#poster-xmas-garland{height:42px}#poster-xmas-garland .xmas-bulb{width:7px;height:11px;top:15px}#poster-xmas-santa{font-size:39px;right:8px;bottom:8px}#poster-xmas-snow .xmas-flake{opacity:.58}}
-@media(prefers-reduced-motion:reduce){#poster-xmas-snow .xmas-flake{animation:none;top:12px}#poster-xmas-santa,#poster-xmas-garland .xmas-bulb{animation:none}}
+/* More life throughout the interface without moving or resizing its layout */
+.page:not(.hidden){animation:festivePageIn .48s ease both}
+.panel,.card,.sim-chat,.sim-side,.sim-profile,.kb-result,.academy-ticket{transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease,transform .25s ease}
+.card:hover,.academy-ticket:hover,.kb-result:hover{border-color:rgba(242,162,58,.55);box-shadow:0 9px 28px rgba(0,0,0,.2),0 0 18px rgba(242,162,58,.07)}
+button,.btn{transition:filter .2s ease,box-shadow .2s ease,transform .2s ease}
+button:not(:disabled):hover,.btn:hover{filter:brightness(1.12);box-shadow:0 5px 18px rgba(242,162,58,.14)}
+button:not(:disabled):active,.btn:active{transform:translateY(1px) scale(.99)}
+nav button{transition:background .25s ease,color .25s ease,transform .25s ease}
+nav button:not(.active):hover{transform:translateX(3px)}
+header .tag{animation:festiveTagGlow 3.5s ease-in-out infinite}
+header:after{animation:festiveHalo 12s ease-in-out infinite alternate}
+@keyframes festivePageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes festiveTagGlow{0%,100%{box-shadow:0 0 0 rgba(242,162,58,0)}50%{box-shadow:0 0 18px rgba(242,162,58,.18)}}
+@keyframes festiveHalo{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-28px,18px,0) scale(1.08)}}
+/* High-contrast controls in the Poster knowledge base */
+#knowledgeCategories .kb-category{background:#252d38!important;color:#fff!important;border:1px solid #586577!important;font-weight:750;text-shadow:none!important}
+#knowledgeCategories .kb-category.active{background:#f2a23a!important;color:#17120a!important;border:1px solid #ffd28b!important;box-shadow:0 0 0 2px rgba(242,162,58,.18),0 5px 16px rgba(242,162,58,.18)!important}
+#knowledgeCategories .kb-category:focus-visible,#knowledgeCategories .kb-category:hover{outline:2px solid #ffd28b;outline-offset:2px}
+.kb-suggestions button{background:#343e4b!important;color:#fff!important;border:1px solid #596779!important;font-weight:700}
+.kb-suggestions button:hover{background:#f2a23a!important;color:#17120a!important}
+@media(max-width:600px){#poster-xmas-garland{height:42px}#poster-xmas-garland .xmas-bulb{width:7px;height:11px;top:15px}#poster-xmas-santa{font-size:39px;right:8px;bottom:8px}#poster-xmas-snow .xmas-flake{opacity:.58}#poster-xmas-hat{width:24px;height:20px;transform:rotate(-19deg) scale(.88)}}
+@media(prefers-reduced-motion:reduce){#poster-xmas-snow .xmas-flake{animation:none;top:12px}#poster-xmas-santa,#poster-xmas-garland .xmas-bulb,header .tag,header:after{animation:none!important}.page:not(.hidden){animation:none!important}button,.btn,.panel,.card{transition:none!important}}
 </style></head><body>
 <header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
@@ -1191,9 +1212,9 @@ function academyInitModules(){initKnowledge();academyRenderParallel();academyRen
 academyInitModules();
 academyRefreshExamGate();
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
-</script><script id="poster-christmas-theme-v2-script">
+</script><script id="poster-christmas-theme-v3-script">
 (function(){
- if(window.__posterChristmasV2)return;window.__posterChristmasV2=true;
+ if(window.__posterChristmasV3)return;window.__posterChristmasV3=true;
  function startChristmas(){
   if(!document.body)return;
   var garland=document.createElement('div');garland.id='poster-xmas-garland';garland.setAttribute('aria-hidden','true');
@@ -1201,12 +1222,22 @@ function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHear
   for(var i=0;i<24;i++){var bulb=document.createElement('i');bulb.className='xmas-bulb';bulb.style.left=(2+i*4.18)+'%';bulb.style.animationDelay=(i%6)*.19+'s';garland.appendChild(bulb);}
   var snow=document.createElement('div');snow.id='poster-xmas-snow';snow.setAttribute('aria-hidden','true');
   var mobile=window.matchMedia&&window.matchMedia('(max-width: 600px)').matches;
-  var count=mobile?16:30;
-  for(var j=0;j<count;j++){var flake=document.createElement('span');flake.className='xmas-flake';flake.textContent=j%4===0?'❄':(j%3===0?'✻':'·');flake.style.left=(Math.random()*100)+'%';flake.style.fontSize=(9+Math.random()*13)+'px';flake.style.animationDuration=(9+Math.random()*13)+'s';flake.style.animationDelay=(-Math.random()*20)+'s';flake.style.setProperty('--x-drift',(-45+Math.random()*90)+'px');snow.appendChild(flake);}
+  var count=mobile?22:42;
+  for(var j=0;j<count;j++){var flake=document.createElement('span');flake.className='xmas-flake';flake.textContent=j%4===0?'❄':(j%3===0?'✻':'·');flake.style.left=(Math.random()*100)+'%';flake.style.fontSize=(9+Math.random()*14)+'px';flake.style.animationDuration=(8+Math.random()*13)+'s';flake.style.animationDelay=(-Math.random()*20)+'s';flake.style.setProperty('--x-drift',(-55+Math.random()*110)+'px');snow.appendChild(flake);}
   var santa=document.createElement('div');santa.id='poster-xmas-santa';santa.setAttribute('aria-hidden','true');santa.textContent='🎅';
-  document.body.appendChild(snow);document.body.appendChild(garland);document.body.appendChild(santa);
-  var heading=document.querySelector('h1');
-  if(heading&&!heading.querySelector('.xmas-hat-p')){var text=heading.textContent||'';if(text.charAt(0).toLocaleLowerCase()==='p'){heading.innerHTML='<span class="xmas-hat-p">'+text.charAt(0)+'</span>'+text.slice(1);}}
+  var hat=document.createElement('div');hat.id='poster-xmas-hat';hat.setAttribute('aria-hidden','true');
+  document.body.appendChild(snow);document.body.appendChild(garland);document.body.appendChild(santa);document.body.appendChild(hat);
+  function positionHat(){
+   var heading=document.querySelector('header h1');if(!heading)return;
+   var range=document.createRange();range.setStart(heading.firstChild||heading,0);range.setEnd(heading.firstChild||heading,1);
+   var rect=range.getBoundingClientRect();if(!rect.width||!rect.height)return;
+   hat.style.left=(window.pageXOffset+rect.left-5)+'px';
+   hat.style.top=(window.pageYOffset+rect.top-17)+'px';
+  }
+  positionHat();
+  window.addEventListener('resize',positionHat);
+  window.addEventListener('scroll',positionHat,{passive:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(positionHat);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startChristmas,{once:true});else startChristmas();
 })();
