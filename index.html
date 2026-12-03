@@ -627,7 +627,43 @@ header:after{animation:festiveHalo 12s ease-in-out infinite alternate}
 .kb-suggestions button:hover{background:#f2a23a!important;color:#17120a!important}
 @media(max-width:600px){#poster-xmas-garland{height:42px}#poster-xmas-garland .xmas-bulb{width:7px;height:11px;top:15px}#poster-xmas-santa{font-size:39px;right:8px;bottom:8px}#poster-xmas-snow .xmas-flake{opacity:.58}}
 @media(prefers-reduced-motion:reduce){#poster-xmas-snow .xmas-flake{animation:none;top:12px}#poster-xmas-santa,#poster-xmas-garland .xmas-bulb,header:after{animation:none!important}.page:not(.hidden){animation:none!important}button,.btn,.panel,.card{transition:none!important}}
-</style></head><body>
+</style>
+<style id="poster-christmas-logo-spacing-fix">
+/* Keep the header safely below the fixed garland */
+header{padding-top:78px!important}
+@media(max-width:760px){header{padding-top:70px!important}}
+/* Keep the P fully readable; the hat sits lightly on the logo's upper-right edge */
+.poster-logo-mark{z-index:1;overflow:visible}
+.poster-logo-mark{isolation:isolate}
+.poster-santa-hat{
+  left:20px!important;top:-10px!important;
+  width:27px!important;height:22px!important;
+  transform:rotate(12deg)!important;
+  transform-origin:55% 90%!important;
+  z-index:2!important;
+}
+.poster-santa-hat i{
+  left:5px!important;top:1px!important;
+  width:19px!important;height:16px!important;
+  clip-path:polygon(0 100%,12% 66%,38% 34%,70% 0,78% 58%,100% 100%)!important;
+}
+.poster-santa-hat b{
+  left:2px!important;bottom:1px!important;
+  width:23px!important;height:6px!important;
+}
+.poster-santa-hat b:after{
+  right:-4px!important;top:-13px!important;
+  width:8px!important;height:8px!important;
+}
+@media(max-width:760px){
+  .poster-santa-hat{left:16px!important;top:-8px!important;transform:rotate(12deg)!important}
+}
+@media(max-width:390px){
+  .poster-santa-hat{left:14px!important;top:-7px!important}
+}
+@media(prefers-reduced-motion:reduce){.poster-santa-hat{animation:none!important}}
+</style>
+</head><body>
 <header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" aria-hidden="true">P<span class="poster-santa-hat"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
