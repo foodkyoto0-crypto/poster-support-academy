@@ -836,6 +836,41 @@ header p:after{content:"  ✧";color:#e8bd79;font-style:normal}
 @media(max-width:760px){.poster-logo-mark>.poster-santa-hat{left:5px!important;top:-4px!important;transform:rotate(-13deg) scale(.91)!important}}
 @media(max-width:390px){.poster-logo-mark>.poster-santa-hat{left:3px!important;top:-3px!important;transform:rotate(-13deg) scale(.84)!important}}
 @media(prefers-reduced-motion:reduce){.poster-logo-mark>.poster-santa-hat{animation:none!important}}
+/* Final logo balance: keep the P readable, with the beanie just dipping over its upper-right corner */
+.poster-logo-mark{overflow:visible!important}
+.poster-logo-letter{position:relative!important;z-index:2!important}
+.poster-logo-mark>.poster-santa-hat{
+ left:22px!important;top:-7px!important;
+ width:23px!important;height:18px!important;
+ z-index:3!important;
+ transform:rotate(16deg)!important;
+ transform-origin:42% 90%!important;
+}
+.poster-logo-mark>.poster-santa-hat i{
+ left:3px!important;top:0!important;
+ width:18px!important;height:14px!important;
+ border-radius:60% 48% 20% 18%!important;
+}
+.poster-logo-mark>.poster-santa-hat b{
+ left:0!important;bottom:0!important;
+ width:21px!important;height:6px!important;
+}
+.poster-logo-mark>.poster-santa-hat b:after{
+ right:-3px!important;top:-12px!important;
+ width:7px!important;height:7px!important;
+}
+@media(max-width:760px){
+ .poster-logo-mark>.poster-santa-hat{
+  left:19px!important;top:-6px!important;
+  transform:rotate(16deg) scale(.92)!important;
+ }
+}
+@media(max-width:390px){
+ .poster-logo-mark>.poster-santa-hat{
+  left:17px!important;top:-5px!important;
+  transform:rotate(16deg) scale(.88)!important;
+ }
+}
 </style>
 </head><body>
 <header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b><span class="poster-santa-hat" aria-hidden="true"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
