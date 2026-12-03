@@ -538,27 +538,39 @@ header h1:before{
   header h1{animation:none!important;background-position:50% 50%!important}
 }
 </style>
-<style id="poster-gold-flow-v2">
-/* New gold-metal animation on the original heading: a continuous moving ribbon */
+<style id="poster-gold-flow-v3">
+/* Clearly visible moving gold highlight on the existing title; includes older-Safari fallbacks */
 html body header .wrap h1{
-  background:linear-gradient(100deg,
-    #87520f 0%,#c58a2c 12%,#f7d77e 24%,#fff4c7 31%,
-    #d6a13e 40%,#9b641b 52%,#e9bd59 64%,#fff0b0 74%,
-    #bd8127 86%,#f3d17a 94%,#87520f 100%)!important;
-  background-size:250% 100%!important;
+  background-image:linear-gradient(105deg,
+    #70400b 0%,#a96c19 12%,#e7b84e 23%,#fff4c5 30%,
+    #d79c32 38%,#87500f 49%,#c88b29 59%,#fff0ad 68%,
+    #e0ad45 77%,#8a5415 88%,#f6d77e 96%,#70400b 100%)!important;
+  background-size:300% 100%!important;
   background-position:0% 50%!important;
   background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
   -webkit-text-fill-color:transparent!important;
   color:transparent!important;
-  animation:poster-gold-ribbon-v2 3.6s linear infinite!important;
-  filter:none!important;
+  -webkit-animation:poster-gold-sweep-v3 2.4s linear infinite,poster-gold-glint-v3 1.2s ease-in-out infinite alternate!important;
+  animation:poster-gold-sweep-v3 2.4s linear infinite,poster-gold-glint-v3 1.2s ease-in-out infinite alternate!important;
   opacity:1!important;
 }
-@keyframes poster-gold-ribbon-v2{
+@-webkit-keyframes poster-gold-sweep-v3{
   0%{background-position:0% 50%}
-  100%{background-position:200% 50%}
+  100%{background-position:100% 50%}
+}
+@keyframes poster-gold-sweep-v3{
+  0%{background-position:0% 50%}
+  100%{background-position:100% 50%}
+}
+@-webkit-keyframes poster-gold-glint-v3{
+  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,220,140,.12));filter:drop-shadow(0 0 1px rgba(255,220,140,.12))}
+  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,205,95,.62));filter:drop-shadow(0 0 7px rgba(255,205,95,.62))}
+}
+@keyframes poster-gold-glint-v3{
+  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,220,140,.12));filter:drop-shadow(0 0 1px rgba(255,220,140,.12))}
+  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,205,95,.62));filter:drop-shadow(0 0 7px rgba(255,205,95,.62))}
 }
 </style>
 </head><body>
