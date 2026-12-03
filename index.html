@@ -716,8 +716,53 @@ header p:after{content:"  ✧";color:#e8bd79;font-style:normal}
  #knowledge .kb-article>p,#knowledge .kb-article li,#knowledge .kb-article .kb-warning p,#knowledge .kb-article .academy-output{font-size:14.5px!important;line-height:1.75!important}
 }
 </style>
+
+<style id="poster-winter-visibility-polish">
+/* Logo letter: force a crisp, centered P on every screen size */
+.poster-logo-mark{display:inline-grid!important;place-items:center!important;position:relative!important;z-index:3!important;flex:0 0 48px!important;width:48px!important;height:48px!important;overflow:hidden!important;background:linear-gradient(145deg,#ffd77e 0%,#f2a23a 58%,#d98124 100%)!important;color:#17120b!important;border:1px solid #ffe0a3!important;box-shadow:0 7px 24px rgba(222,140,39,.3),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.poster-logo-letter{display:block!important;position:relative!important;z-index:4!important;color:#17120b!important;font-family:Arial,Helvetica,sans-serif!important;font-size:31px!important;font-weight:950!important;line-height:1!important;letter-spacing:-.07em!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 0 rgba(255,255,255,.22)!important}
+@media(max-width:760px){.poster-logo-mark{flex-basis:42px!important;width:42px!important;height:42px!important}.poster-logo-letter{font-size:27px!important}}
+@media(max-width:390px){.poster-logo-mark{flex-basis:38px!important;width:38px!important;height:38px!important}.poster-logo-letter{font-size:24px!important}}
+/* Knowledge base: clearer reading rhythm and an unmistakable selected article */
+#knowledge .kb-result{position:relative!important;padding:16px 18px!important;border:1px solid #46546a!important;background:#182232!important;color:#f7f8fb!important}
+#knowledge .kb-result.active{border:2px solid #ffc36b!important;background:linear-gradient(110deg,rgba(242,162,58,.2),rgba(25,34,48,.98))!important;box-shadow:0 0 0 3px rgba(242,162,58,.13),0 8px 22px rgba(0,0,0,.2)!important;padding-left:22px!important}
+#knowledge .kb-result.active:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 5px 5px 0;background:#ffc36b}
+#knowledge .kb-result.active:after{content:"✓ ВІДКРИТО";display:inline-block;margin-top:9px;padding:3px 8px;border-radius:20px;background:#69451f;color:#ffe0ad;font-size:10px;font-weight:850;letter-spacing:.06em}
+#knowledge .kb-article{color:#f1f4f8!important;background:#151e2b!important;border:1px solid #43516a!important}
+#knowledge .kb-article>p,#knowledge .kb-article li,#knowledge .kb-article .kb-warning p,#knowledge .kb-article .academy-output{color:#f0f3f8!important;font-size:16px!important;line-height:1.85!important}
+#knowledge .kb-article ol{padding-left:26px!important}
+#knowledge .kb-article li::marker{color:#ffc36b;font-weight:800}
+#knowledge .kb-article .academy-output{background:#0d1725!important;border-color:#56677f!important}
+#knowledge .kb-category.active{background:#69451f!important;border:1px solid #ffc36b!important;color:#fff0d5!important;box-shadow:0 0 0 2px rgba(242,162,58,.16)!important}
+#knowledge .kb-category.active:after{content:" ✓";font-weight:900}
+#knowledge .kb-result:focus-visible,#knowledge .kb-category:focus-visible{outline:3px solid #ffe0a3!important;outline-offset:3px!important}
+/* Quiz answers retain a visible selection even after feedback appears */
+.option.selected{position:relative!important;border:2px solid #ffd078!important;box-shadow:0 0 0 3px rgba(255,192,95,.18),0 7px 20px rgba(0,0,0,.2)!important;padding-right:120px!important;opacity:1!important}
+.option.selected:after{content:"✓ ТВІЙ ВИБІР";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;line-height:1.2;font-weight:900;letter-spacing:.04em;color:#241708;background:#ffd078;padding:5px 8px;border-radius:20px}
+.option.selected.picked-correct{background:#174b3c!important;border-color:#69e0ae!important}
+.option.selected.picked-correct:after{background:#8af0c3;color:#073322}
+.option.selected.picked-wrong{background:#562c35!important;border-color:#ff9aa8!important}
+.option.selected.picked-wrong:after{background:#ffb2bc;color:#48131d}
+.option:disabled{opacity:1!important;cursor:default!important}
+@media(max-width:520px){.option.selected{padding-right:12px!important;padding-bottom:35px!important}.option.selected:after{top:auto;bottom:7px;left:10px;right:auto;transform:none}}
+/* Extra Christmas details across the academy, kept behind all controls */
+.page:not(.hidden) h2:after{content:"  ✧ ❄";display:inline-block;color:#e7bd79;font-size:.72em;letter-spacing:.12em;vertical-align:middle;text-shadow:0 0 12px rgba(255,207,130,.45)}
+.panel:not(header .panel){position:relative}
+.card{position:relative}
+.page:not(.hidden)>.card:first-of-type{border-top:1px solid rgba(255,205,125,.32)}
+#poster-xmas-decor{position:fixed;inset:0;z-index:9960;pointer-events:none;overflow:hidden}
+#poster-xmas-decor .xmas-ornament{position:absolute;top:0;width:24px;height:36px;border-radius:0 0 14px 14px;background:linear-gradient(120deg,#f5d58b,#b8792e);box-shadow:inset -5px 0 7px rgba(0,0,0,.16),0 5px 16px rgba(0,0,0,.2);opacity:.9;transform-origin:top center;animation:ornamentSway 4.5s ease-in-out infinite}
+#poster-xmas-decor .xmas-ornament:before{content:"";position:absolute;left:9px;top:-12px;width:6px;height:14px;border:1px solid #c9a56c;border-bottom:0;border-radius:5px 5px 0 0}
+#poster-xmas-decor .xmas-ornament:after{content:"✦";position:absolute;inset:8px 0 auto;text-align:center;color:#fff1ce;font-size:12px}
+#poster-xmas-decor .ornament-left{left:12px}.xmas-ornament.ornament-right{right:12px;background:linear-gradient(120deg,#e77b75,#9e2938);animation-delay:-1.7s}
+#poster-xmas-decor .xmas-side-sparkle{position:absolute;top:34%;font-size:22px;color:#f6d99c;text-shadow:0 0 12px rgba(255,218,155,.5);opacity:.55}
+#poster-xmas-decor .sparkle-left{left:10px}.xmas-side-sparkle.sparkle-right{right:10px;top:62%}
+@keyframes ornamentSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media(max-width:600px){#poster-xmas-decor .xmas-ornament{width:17px;height:27px}#poster-xmas-decor .ornament-left{left:5px}#poster-xmas-decor .ornament-right{right:5px}#poster-xmas-decor .xmas-side-sparkle{font-size:16px;opacity:.38}}
+@media(prefers-reduced-motion:reduce){#poster-xmas-decor .xmas-ornament{animation:none!important}}
+</style>
 </head><body>
-<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" aria-hidden="true">P</span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div><span class="poster-santa-hat poster-header-hat" aria-hidden="true"><i></i><b></b></span></header>
+<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div><span class="poster-santa-hat poster-header-hat" aria-hidden="true"><i></i><b></b></span></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
@@ -1002,7 +1047,7 @@ function quizDoneCount(){return quizCategories.reduce((sum,c)=>sum+quizAnsweredC
 function updateQuizProgressUI(){const total=quizTotalCount(),done=quizDoneCount(),pct=total?Math.round(done/total*100):0;const info=document.getElementById('quizProgressInfo');if(info){info.innerHTML='<div class="quiz-progress-head"><b>Загальний прогрес тестів</b><strong>'+pct+'% · '+done+' із '+total+'</strong></div><div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:'+pct+'%"></div></div><div class="quiz-category-progress">'+quizCategories.map(c=>'<span><b>'+c.name+':</b> '+quizAnsweredCount(c.name)+'/'+c.qs.length+'</span>').join(' &nbsp; · &nbsp; ')+'</div>';}const bar=document.getElementById('overall');if(bar)bar.style.width=pct+'%';const line=document.getElementById('scoreline');if(line)line.textContent='Виконано '+done+' із '+total+' запитань · загальний прогрес '+pct+'%';if(typeof academyRefreshExamGate==='function')academyRefreshExamGate();}
 function selectCategory(i){activeCategory=i;const name=quizCategories[i].name,saved=quizCategoryState(name);if(saved&&Array.isArray(saved.quiz)&&Array.isArray(saved.answers)&&Array.isArray(saved.locked)&&saved.quiz.length===saved.answers.length&&saved.quiz.length===saved.locked.length){activeQuiz=saved.quiz;answers=saved.answers;locked=saved.locked;}else{activeQuiz=prepareCategoryQuestions(name);answers=Array(activeQuiz.length).fill(null);locked=Array(activeQuiz.length).fill(false);quizProgress[name]={quiz:activeQuiz,answers,locked,completed:false};saveQuizProgress();}document.getElementById('quizresult').innerHTML='';renderCategoryBar();renderQuiz();updateQuizProgressUI();}
 function renderCategoryBar(){document.getElementById('categorybar').innerHTML=quizCategories.map((c,i)=>'<button class="'+(i===activeCategory?'':'secondary')+'" onclick="selectCategory('+i+')">'+c.name+' ('+quizAnsweredCount(c.name)+'/'+c.qs.length+')</button>').join('');}
-function renderQuiz(){document.getElementById('quizbox').innerHTML='<p class="tag">'+quizCategories[activeCategory].name+' · '+activeQuiz.length+' питань</p>'+activeQuiz.map((q,i)=>{const selected=answers[i],correct=q[2],done=locked[i];const feedback=done?'<div class="card"><h3>'+(selected===correct?'✅ Правильно!':'❌ Розберімо помилку')+'</h3>'+(selected!==correct?'<p><b>Твоя відповідь:</b> '+q[1][selected]+'</p>':'')+'<p><b>Правильна відповідь:</b> '+q[1][correct]+'</p><p><b>Чому це правильно в Poster:</b> '+q[3]+'</p>'+(selected!==correct?'<p><b>Чому твій варіант не підходить:</b> '+(q[4][selected]||'Цей варіант не підтверджує потрібний статус операції та не відповідає описаному сценарію.')+'</p>':'')+'<p><b>Висновок для чат-менеджера:</b> '+managerConclusion(q)+'</p></div>':'';return '<div class="question"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<button class="option '+(done?(j===correct?'correct':selected===j?'wrong':''):'')+'" '+(done?'disabled':'')+' onclick="answer('+i+','+j+')">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+feedback+'</div>'}).join('');document.getElementById('finishQuiz').disabled=locked.some(x=>!x);document.getElementById('finishQuiz').textContent='Підбити результат категорії';}
+function renderQuiz(){document.getElementById('quizbox').innerHTML='<p class="tag">'+quizCategories[activeCategory].name+' · '+activeQuiz.length+' питань</p>'+activeQuiz.map((q,i)=>{const selected=answers[i],correct=q[2],done=locked[i];const feedback=done?'<div class="card"><h3>'+(selected===correct?'✅ Правильно!':'❌ Розберімо помилку')+'</h3>'+(selected!==correct?'<p><b>Твоя відповідь:</b> '+q[1][selected]+'</p>':'')+'<p><b>Правильна відповідь:</b> '+q[1][correct]+'</p><p><b>Чому це правильно в Poster:</b> '+q[3]+'</p>'+(selected!==correct?'<p><b>Чому твій варіант не підходить:</b> '+(q[4][selected]||'Цей варіант не підтверджує потрібний статус операції та не відповідає описаному сценарію.')+'</p>':'')+'<p><b>Висновок для чат-менеджера:</b> '+managerConclusion(q)+'</p></div>':'';return '<div class="question"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<button type="button" aria-pressed="'+(done&&selected===j?'true':'false')+'" class="option '+(done?(j===correct?'correct ': '')+(selected===j?'selected '+(selected===correct?'picked-correct':'picked-wrong'):''):'')+'" '+(done?'disabled':'')+' onclick="answer('+i+','+j+')">'+String.fromCharCode(65+j)+'. '+o+(done&&selected===j?'<span class=&quot;option-picked&quot;>✓ Твій вибір</span>':'')+'</button>').join('')+feedback+'</div>'}).join('');document.getElementById('finishQuiz').disabled=locked.some(x=>!x);document.getElementById('finishQuiz').textContent='Підбити результат категорії';}
 function managerConclusion(q){
  const question=q[0].toLowerCase();
  const rules=[
@@ -1247,7 +1292,19 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localSto
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'</body></html>');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'<script id="poster-extra-christmas-decor-script">
+(function(){
+ function addAcademyChristmasDecor(){
+  if(!document.body||document.getElementById('poster-xmas-decor'))return;
+  var layer=document.createElement('div');layer.id='poster-xmas-decor';layer.setAttribute('aria-hidden','true');
+  ['ornament-left','ornament-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-ornament '+cls;layer.appendChild(item);});
+  ['sparkle-left','sparkle-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-side-sparkle '+cls;item.textContent='✧';layer.appendChild(item);});
+  document.body.appendChild(layer);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAcademyChristmasDecor,{once:true});else addAcademyChristmasDecor();
+})();
+</script>
+</body></html>');
   w.document.close();
   w.focus();
   w.print();
