@@ -663,8 +663,61 @@ header{padding-top:78px!important}
 }
 @media(prefers-reduced-motion:reduce){.poster-santa-hat{animation:none!important}}
 </style>
+
+<style id="poster-polish-header-knowledge">
+/* Santa hat becomes a separate festive accent, never covering the Poster logo */
+header{position:relative}
+.poster-logo-mark{overflow:hidden!important}
+.poster-logo-mark .poster-santa-hat{display:none!important}
+.poster-header-hat{
+ position:absolute!important;left:auto!important;right:clamp(18px,5vw,72px)!important;
+ top:76px!important;width:34px!important;height:27px!important;
+ transform:rotate(13deg)!important;transform-origin:55% 90%!important;
+ z-index:5!important;opacity:.96;
+}
+.poster-header-hat i{left:6px!important;top:1px!important;width:23px!important;height:19px!important}
+.poster-header-hat b{left:3px!important;bottom:1px!important;width:28px!important;height:7px!important}
+.poster-header-hat b:after{right:-4px!important;top:-16px!important;width:9px!important;height:9px!important}
+@media(max-width:760px){
+ .poster-header-hat{top:75px!important;right:17px!important;transform:rotate(13deg) scale(.82)!important}
+}
+@media(max-width:430px){.poster-header-hat{top:86px!important;right:12px!important;transform:rotate(13deg) scale(.7)!important}}
+/* Elegant winter typography for the introductory line */
+header p{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(15px,1.55vw,17px)!important;
+ line-height:1.8!important;letter-spacing:.018em!important;
+ color:#f0e5d2!important;font-style:italic;
+ text-shadow:0 2px 14px rgba(225,177,105,.13);
+ max-width:760px!important;
+}
+header p:before{content:"✧  ";color:#e8bd79;font-style:normal}
+header p:after{content:"  ✧";color:#e8bd79;font-style:normal}
+@media(max-width:760px){header p{font-size:14px!important;line-height:1.7!important;max-width:calc(100% - 24px)!important}}
+/* Improve knowledge base legibility on desktop and phones */
+#knowledge .kb-result{padding:15px!important;margin:9px 0!important}
+#knowledge .kb-result b{font-size:14px!important;line-height:1.5!important;color:#fff!important;margin:7px 0!important}
+#knowledge .kb-result small{font-size:13px!important;line-height:1.65!important;color:#d0d8e3!important}
+#knowledge .kb-result-cat{font-size:11px!important;line-height:1.5!important}
+#knowledge .kb-article{padding:clamp(16px,2.5vw,25px)!important}
+#knowledge .kb-article h3{font-size:clamp(19px,2.2vw,23px)!important;line-height:1.35!important;color:#fff!important}
+#knowledge .kb-article>p,#knowledge .kb-article li,#knowledge .kb-article .kb-warning p,#knowledge .kb-article .academy-output{
+ font-size:15px!important;line-height:1.8!important;color:#e4e9f0!important;
+}
+#knowledge .kb-article h4{font-size:15px!important;line-height:1.5!important;margin:22px 0 9px!important;color:#ffd08c!important}
+#knowledge .kb-article li{padding-left:3px;margin:9px 0!important}
+#knowledge .kb-article .kb-warning{padding:15px!important;border-radius:10px!important}
+#knowledge .kb-article .academy-output{padding:15px!important;background:#111a27!important;border:1px solid #3a485b!important;border-radius:11px!important}
+#knowledge .kb-fallback-note{padding:12px 14px;margin:8px 0 12px;border:1px solid rgba(231,173,85,.38);border-radius:10px;background:rgba(231,173,85,.09);color:#f4dfbd;font-size:13px;line-height:1.65}
+#knowledge .kb-search-wrap .academy-muted{line-height:1.7!important}
+@media(max-width:760px){
+ #knowledge .kb-result b{font-size:14px!important}
+ #knowledge .kb-result small{font-size:13px!important;line-height:1.65!important}
+ #knowledge .kb-article>p,#knowledge .kb-article li,#knowledge .kb-article .kb-warning p,#knowledge .kb-article .academy-output{font-size:14.5px!important;line-height:1.75!important}
+}
+</style>
 </head><body>
-<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" aria-hidden="true">P<span class="poster-santa-hat"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" aria-hidden="true">P</span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div><span class="poster-santa-hat poster-header-hat" aria-hidden="true"><i></i><b></b></span></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
@@ -1250,6 +1303,49 @@ function openKnowledgeArticle(id){kbActiveId=id;renderKnowledge();}
 function renderKnowledgeDetail(id){var a=posterKnowledge.find(function(x){return x.id===id;});if(!a)return;var html='<article class="card kb-article"><span class="kb-result-cat">'+kbEscape(a.cat)+'</span><h3>'+kbEscape(a.title)+'</h3><p>'+kbEscape(a.summary)+'</p><h4>Що уточнити в клієнта</h4><ol>'+a.ask.map(function(x){return '<li>'+kbEscape(x)+'</li>';}).join('')+'</ol><h4>Алгоритм перевірки</h4><ol>'+a.steps.map(function(x){return '<li>'+kbEscape(x)+'</li>';}).join('')+'</ol><div class="kb-warning"><b>Важливо</b><p>'+kbEscape(a.warn)+'</p></div><h4>Готова відповідь клієнту</h4><div class="academy-output" id="kbReply">'+kbEscape(a.reply)+'</div><button type="button" onclick="copyKnowledgeArticleReply()">Скопіювати відповідь</button>';if(a.url)html+='<p class="kb-source">Офіційна інструкція: <a href="'+kbEscape(a.url)+'" target="_blank" rel="noopener">'+kbEscape(a.source||'Відкрити матеріал Poster')+'</a></p>';else html+='<p class="kb-source">Довідкова схема першої лінії. Звір конкретні дії з актуальною інструкцією Poster.</p>';html+='</article>';document.getElementById('knowledgeDetail').innerHTML=html;document.querySelectorAll('.kb-result').forEach(function(b){b.classList.toggle('active',b.textContent.indexOf(a.title)>=0);});}
 function copyKnowledgeArticleReply(){var el=document.getElementById('kbReply');if(!el)return;var val=el.textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(function(){var b=document.querySelector('#knowledgeDetail button');if(b){var old=b.textContent;b.textContent='Скопійовано ✓';setTimeout(function(){b.textContent=old;},1600);}}).catch(function(){window.prompt('Скопіюй відповідь:',val);});}else{window.prompt('Скопіюй відповідь:',val);}}
 function initKnowledge(){renderKnowledgeCategories();renderKnowledge();}
+
+/* Reliable knowledge-base filtering: never leave a category empty because of an old search */
+function renderKnowledge(){
+ var input=document.getElementById('knowledgeSearch');if(!input)return;
+ var q=input.value||'';
+ var scoped=posterKnowledge.filter(function(a){return kbActiveCategory==='Усі теми'||a.cat===kbActiveCategory;});
+ if(!scoped.length)scoped=posterKnowledge.slice();
+ var matched=scoped.map(function(a){return {a:a,score:kbScore(a,q)};})
+   .filter(function(x){return !q.trim()||x.score>0;})
+   .sort(function(x,y){return y.score-x.score||x.a.title.localeCompare(y.a.title,'uk');});
+ var fallback=false;
+ if(!matched.length&&q.trim()){
+   fallback=true;
+   matched=scoped.map(function(a){return {a:a,score:0};})
+     .sort(function(x,y){return x.a.title.localeCompare(y.a.title,'uk');});
+ }
+ var items=matched;
+ var count=document.getElementById('knowledgeCount');
+ if(count)count.textContent=items.length+' матеріалів'+(fallback?' · показано всю тему':'');
+ var results=document.getElementById('knowledgeResults');
+ if(results){
+   var notice=fallback?'<div class="kb-fallback-note">Точного збігу за запитом не знайдено. Нижче показані всі матеріали цієї теми — відкрий потрібний або спробуй інше слово.</div>':'';
+   results.innerHTML=notice+(items.length?items.map(function(x){
+    return '<button type="button" class="kb-result '+(x.a.id===kbActiveId?'active':'')+'" onclick="openKnowledgeArticle(\''+x.a.id+'\')"><span class="kb-result-cat">'+kbEscape(x.a.cat)+'</span><b>'+kbEscape(x.a.title)+'</b><small>'+kbEscape(x.a.summary)+'</small></button>';
+   }).join(''):'<div class="card"><b>Матеріали ще готуються</b><p>Обери іншу тему або повернися до всіх матеріалів.</p></div>');
+ }
+ var sugg=document.getElementById('knowledgeSuggestions');
+ if(sugg)sugg.innerHTML=q.trim()?'<span>Пошук за запитом: '+kbEscape(q)+'</span>':'<span>Популярне:</span> '+['чек','принтер','оплата','списання','синхронізація','ПРРО'].map(function(w){return '<button type="button" onclick="setKnowledgeQuery(\''+w+'\')">'+w+'</button>';}).join('');
+ if(items.length){
+   if(!kbActiveId||!items.some(function(x){return x.a.id===kbActiveId;}))kbActiveId=items[0].a.id;
+   renderKnowledgeDetail(kbActiveId);
+ }else{
+   kbActiveId=null;
+   var detail=document.getElementById('knowledgeDetail');
+   if(detail)detail.innerHTML='<div class="card"><h3>Поки немає матеріалів у цій темі</h3><p>Вибери «Усі теми», щоб переглянути повний довідник.</p></div>';
+ }
+}
+function setKnowledgeCategory(c){
+ kbActiveCategory=c;
+ var input=document.getElementById('knowledgeSearch');if(input)input.value='';
+ kbActiveId=null;renderKnowledgeCategories();renderKnowledge();
+}
+
 function academyInitModules(){initKnowledge();academyRenderParallel();academyRenderDiag();academyRenderReplies();academyRenderGlossary();academyRenderManager();}
 
 academyInitModules();
