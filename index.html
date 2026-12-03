@@ -539,12 +539,12 @@ header h1:before{
 }
 </style>
 <style id="poster-gold-flow-v3">
-/* Clearly visible moving gold highlight on the existing title; includes older-Safari fallbacks */
+/* Rich true-gold metallic sweep on the original heading */
 html body header .wrap h1{
   background-image:linear-gradient(105deg,
-    #70400b 0%,#a96c19 12%,#e7b84e 23%,#fff4c5 30%,
-    #d79c32 38%,#87500f 49%,#c88b29 59%,#fff0ad 68%,
-    #e0ad45 77%,#8a5415 88%,#f6d77e 96%,#70400b 100%)!important;
+    #765b10 0%,#b38b22 10%,#e8c95f 20%,#fff3b5 29%,
+    #fffbe1 35%,#d8b342 43%,#9b7818 53%,#edcf68 64%,
+    #fff4c2 73%,#c29a2d 82%,#f5df8a 92%,#765b10 100%)!important;
   background-size:300% 100%!important;
   background-position:0% 50%!important;
   background-repeat:no-repeat!important;
@@ -556,21 +556,15 @@ html body header .wrap h1{
   animation:poster-gold-sweep-v3 2.4s linear infinite,poster-gold-glint-v3 1.2s ease-in-out infinite alternate!important;
   opacity:1!important;
 }
-@-webkit-keyframes poster-gold-sweep-v3{
-  0%{background-position:0% 50%}
-  100%{background-position:100% 50%}
-}
-@keyframes poster-gold-sweep-v3{
-  0%{background-position:0% 50%}
-  100%{background-position:100% 50%}
-}
+@-webkit-keyframes poster-gold-sweep-v3{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes poster-gold-sweep-v3{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @-webkit-keyframes poster-gold-glint-v3{
-  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,220,140,.12));filter:drop-shadow(0 0 1px rgba(255,220,140,.12))}
-  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,205,95,.62));filter:drop-shadow(0 0 7px rgba(255,205,95,.62))}
+  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,235,165,.15));filter:drop-shadow(0 0 1px rgba(255,235,165,.15))}
+  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,224,125,.55));filter:drop-shadow(0 0 7px rgba(255,224,125,.55))}
 }
 @keyframes poster-gold-glint-v3{
-  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,220,140,.12));filter:drop-shadow(0 0 1px rgba(255,220,140,.12))}
-  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,205,95,.62));filter:drop-shadow(0 0 7px rgba(255,205,95,.62))}
+  from{-webkit-filter:drop-shadow(0 0 1px rgba(255,235,165,.15));filter:drop-shadow(0 0 1px rgba(255,235,165,.15))}
+  to{-webkit-filter:drop-shadow(0 0 7px rgba(255,224,125,.55));filter:drop-shadow(0 0 7px rgba(255,224,125,.55))}
 }
 </style>
 </head><body>
@@ -1090,52 +1084,17 @@ function academyRenderExam(){var answered=academyExamAnswers.filter(function(x){
 function academyExamAnswer(i,j){if(!academyTrainingProgress().excellent||academyExamAnswers[i]!==null||!academyExamQuestions[i])return;academyExamAnswers[i]=j;academyRenderExam();var next=document.getElementById('academyExamQuestion'+(i+1));if(next&&i<academyExamQuestions.length-1){next.scrollIntoView({behavior:'smooth',block:'center'});}}
 function academyFinishExam(){if(!academyTrainingProgress().excellent||academyExamAnswers.some(function(x){return x===null;}))return;var correct=0;academyExamQuestions.forEach(function(q,i){if(academyExamAnswers[i]===q[2])correct++;});var pct=Math.round(correct/30*100),training=academyTrainingProgress(),result={date:Date.now(),correct:correct,total:30,pct:pct,trainingPct:training.correctPct};try{localStorage.setItem('posterAcademy.finalExam.v1',JSON.stringify(result));}catch(e){}document.getElementById('examResult').innerHTML='<div class="card"><h3>Результат іспиту: '+correct+'/30 · '+pct+'%</h3><p>'+(pct>=90?'Відмінний результат!':pct>=80?'Іспит складено. Добрий результат!':'Іспит поки не складено. Повтори матеріали й спробуй ще раз.')+'</p><p>Сертифікат доступний, якщо фінальний іспит складено з результатом не менше 80%.</p>'+(pct>=80?'<label>Ім’я та прізвище для сертифіката<input id="academyCertName" placeholder="Введи ім’я та прізвище"></label><div class="exam-actions exam-actions-certificate"><button type="button" class="exam-print-button" onclick="academyGenerateCertificate()">🎓 Сформувати сертифікат</button></div>':'')+'<div class="exam-actions"><button type="button" class="exam-print-button" onclick="academyPrintExamResult()">🖨️ Друкувати результат</button><button type="button" class="exam-retry-button" onclick="academyStartExam()">↻ Пройти іспит ще раз</button></div><div id="academyCertificate" class="hidden"></div></div>';document.getElementById('examBox').innerHTML='';}
 function academyRenderManager(){var qDone=0,qTotal=quizTotalCount(),qPct=0,simDone=0,scores=[],parallelDone=Object.keys(academyParallelState.done).length,exam=null;try{quizCategories.forEach(function(c){qDone+=quizAnsweredCount(c.name);});qPct=qTotal?Math.round(qDone/qTotal*100):0;}catch(e){}try{var saved=JSON.parse(localStorage.getItem('posterSimProgress')||'{}');Object.keys(saved).forEach(function(k){if(saved[k].done){simDone++;if(typeof saved[k].score==='number')scores.push(saved[k].score);}});}catch(e){}try{exam=JSON.parse(localStorage.getItem('posterAcademy.finalExam.v1')||'null');}catch(e){}var avg=scores.length?Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length):0;document.getElementById('managerDashboard').innerHTML='<div class="academy-kpi"><div class="card"><small>Прогрес тестів</small><strong>'+qPct+'%</strong><small>'+qDone+'/'+qTotal+' відповідей</small></div><div class="card"><small>Завершені звернення</small><strong>'+simDone+'</strong><small>із '+simCases.length+' сценаріїв</small></div><div class="card"><small>Середня оцінка діалогів</small><strong>'+(scores.length?avg+'/100':'—')+'</strong></div><div class="card"><small>Кілька чатів</small><strong>'+parallelDone+'/'+academyParallelItems.length+'</strong></div><div class="card"><small>Фінальний іспит</small><strong>'+(exam?exam.pct+'%':'—')+'</strong></div><div class="card"><small>Готовність</small><strong>'+(simDone>=3&&qPct>=100&&exam&&exam.pct>=80?'Попередньо готовий':'У процесі')+'</strong></div></div><div class="card"><h3>Рекомендації керівнику</h3><ul><li>Оцінюй якість формулювань, а не лише відсоток тесту.</li><li>Окремо перевір помилки з оплатами, фіскалізацією, видаленням даних і доступами.</li><li>Попроси учня провести контрольну симуляцію без підказок.</li></ul><p class="academy-muted">Це локальний звіт. Для централізованого контролю з інших пристроїв потрібні авторизація та серверне сховище.</p></div>';}
-function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localStorage.getItem('posterAcademy.finalExam.v1')||'null');}catch(e){}var name=academyField('academyCertName');if(!name){alert('Вкажи ім’я та прізвище.');return;}if(!academyTrainingProgress().excellent||!exam||exam.pct<80){alert('Для сертифіката потрібно пройти всі навчальні тести на відмінно та скласти фінальний іспит щонайменше на 80%.');return;}var cert=document.getElementById('academyCertificate');var safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');cert.className='card';cert.innerHTML='<div style="text-align:center;padding:28px;border:3px double #76a9ff;border-radius:16px;background:#fff;color:#17233a"><p>POSTER SUPPORT ACADEMY · ДЛЯ ЗОЛОТЕНЬКОЇ</p><h2>СЕРТИФІКАТ ПРО УСПІШНЕ ПРОХОДЖЕННЯ ВНУТРІШНЬОГО НАВЧАННЯ</h2><p>Підтверджуємо, що</p><h1>'+safeName+'</h1><p>успішно пройшов(ла) навчальну програму з основ Poster та роботи чат-менеджера підтримки.</p><p>Навчальні тести: відмінно ('+exam.trainingPct+'%) · Фінальний іспит: '+exam.pct+'% '+exam.correct+'/30)</p><p>Дата видачі: '+new Date().toLocaleDateString()+'</p><p style="font-size:12px">Внутрішній сертифікат навчання закладу «Золотенька». Не є офіційною сертифікацією Poster.</p></div><button type="button" onclick="academyPrintCertificate()">Друкувати / зберегти PDF</button>';cert.scrollIntoView({behavior:'smooth',block:'center'});}function academyPrintCertificate(){document.body.classList.add('academy-print');window.print();document.body.classList.remove('academy-print');}function academyPrintExamResult(){var result=document.getElementById('examResult');if(!result)return;var w=window.open('','_blank');if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\\s\\S]*?>/g,'')+'<style>
-/* Continuous metallic-gold color flow on the existing title */
-html body header h1{
-  background-image:linear-gradient(105deg,
-    #a96f20 0%,#f1cf83 12%,#fff2c4 20%,#c58a31 30%,
-    #f9dfa0 42%,#a96f20 52%,#fff0bd 64%,#d49a3e 76%,
-    #f5d58e 88%,#a96f20 100%)!important;
-  background-size:300% 100%!important;
-  background-position:0% 50%!important;
-  background-repeat:no-repeat!important;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  animation:academy-gold-flow 5s linear infinite!important;
-  filter:none!important;
+function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localStorage.getItem('posterAcademy.finalExam.v1')||'null');}catch(e){}var name=academyField('academyCertName');if(!name){alert('Вкажи ім’я та прізвище.');return;}if(!academyTrainingProgress().excellent||!exam||exam.pct<80){alert('Для сертифіката потрібно пройти всі навчальні тести на відмінно та скласти фінальний іспит щонайменше на 80%.');return;}var cert=document.getElementById('academyCertificate');var safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');cert.className='card';cert.innerHTML='<div style="text-align:center;padding:28px;border:3px double #76a9ff;border-radius:16px;background:#fff;color:#17233a"><p>POSTER SUPPORT ACADEMY · ДЛЯ ЗОЛОТЕНЬКОЇ</p><h2>СЕРТИФІКАТ ПРО УСПІШНЕ ПРОХОДЖЕННЯ ВНУТРІШНЬОГО НАВЧАННЯ</h2><p>Підтверджуємо, що</p><h1>'+safeName+'</h1><p>успішно пройшов(ла) навчальну програму з основ Poster та роботи чат-менеджера підтримки.</p><p>Навчальні тести: відмінно ('+exam.trainingPct+'%) · Фінальний іспит: '+exam.pct+'% '+exam.correct+'/30)</p><p>Дата видачі: '+new Date().toLocaleDateString()+'</p><p style="font-size:12px">Внутрішній сертифікат навчання закладу «Золотенька». Не є офіційною сертифікацією Poster.</p></div><button type="button" onclick="academyPrintCertificate()">Друкувати / зберегти PDF</button>';cert.scrollIntoView({behavior:'smooth',block:'center'});}function academyPrintCertificate(){document.body.classList.add('academy-print');window.print();document.body.classList.remove('academy-print');}function academyPrintExamResult(){
+  var result=document.getElementById('examResult');
+  if(!result)return;
+  var w=window.open('','_blank');
+  if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
+  var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'</body></html>');
+  w.document.close();
+  w.focus();
+  w.print();
 }
-@keyframes academy-gold-flow{
-  from{background-position:0% 50%}
-  to{background-position:100% 50%}
-}
-@media(prefers-reduced-motion:reduce){
-  html body header h1{animation:none!important;background-position:50% 50%!important}
-}
-</style>
-<style id="academy-continuous-metallic-flow">
-/* Constant moving metallic-gold gradient: no pulsing, fading, or glow */
-html body header h1{
-  background-image:linear-gradient(110deg,#946018 0%,#d99c3c 9%,#fff0b8 17%,#b87920 25%,#f4d58c 34%,#fff7d8 42%,#bd8128 51%,#e8b85e 60%,#fff0b8 68%,#a96d1c 77%,#f3d28a 86%,#fff5d0 93%,#946018 100%)!important;
-  background-size:350% 100%!important;
-  background-repeat:repeat!important;
-  background-position:0% 50%!important;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  animation:academy-metallic-flow 4s linear infinite!important;
-  animation-play-state:running!important;
-  filter:none!important;
-  opacity:1!important;
-}
-@keyframes academy-metallic-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
-@media(prefers-reduced-motion:reduce){
-  html body header h1{animation:academy-metallic-flow 4s linear infinite!important;animation-play-state:running!important;opacity:1!important}
-}
-</style></body></html>');w.document.close();w.focus();w.print();}
 var posterKnowledge=[
 {id:'receipt-status',cat:'Чеки та замовлення',title:'Як перевірити статус чека: відкритий чи закритий',keys:'чек статус відкритий закритий оплачений оплата замовлення не закрилось активний',summary:'Відкритий чек ще очікує оплату; закритий — оплату прийнято й замовлення завершене.',ask:['Який номер, час або сума чека?','Чи видно його серед відкритих замовлень на касі?','Чи була фактично прийнята оплата — готівкою або терміналом?','Чи є чек у Статистика → Чеки в адмін-панелі?'],steps:['Перевір статус у статистиці чеків або на касі.','Відкритий чек містить замовлення, але оплата ще не прийнята.','Закритий чек означає, що оплату прийнято.','Для аналізу відкрий деталі чека: склад, спосіб оплати та історію дій.'],reply:'Щоб перевірити ситуацію, підкажіть, будь ласка, приблизний час, суму та номер чека (якщо відомий). Також уточніть, чи приймали оплату на касі та чи відображається замовлення серед відкритих чеків.',warn:'Не проси клієнта повторно оплачувати замовлення, доки не перевірено статус першої оплати.',url:'https://knowledge-base.joinposter.com/uk-ua/what-are-the-receipt-statuses-and-how-to-check-them',source:'Які є статуси чеків та як їх перевірити'},
 {id:'receipt-print',cat:'Принтери та обладнання',title:'Не друкується гостьовий чек',keys:'чек друк принтер папір не друкує квитанція принтер мовчить порожній папір',summary:'Визначаємо, чи проблема у принтері, підключенні, призначенні друку або самому завданні.',ask:['Не друкується гостьовий чек чи кухонний талон?','Проблема на одній касі чи на всіх?','Яка модель принтера та тип підключення — LAN, USB чи інше?','Чи є живлення, папір та індикатори помилки?','Чи видно принтер у меню Пристрої?'],steps:['Перевір живлення принтера, наявність і правильне встановлення паперу.','Перевір кабель або мережеве підключення та індикатори LAN, якщо використовується Ethernet.','У Poster відкрий меню Пристрої та перевір, чи є принтер у списку.','Перевір, чи призначено йому друк чеків, а не лише цехів, або навпаки.','Якщо доступно, надрукуй тестовий чек. За потреби перевір сумісність моделі й спосіб підключення за офіційною інструкцією.'],reply:'Допоможу перевірити друк. Підкажіть, будь ласка, це гостьовий чек чи замовлення на кухню? Яка модель принтера, як він підключений і чи відображається в Poster у розділі «Пристрої»?',warn:'Не радь перевстановлювати застосунок або скидати налаштування принтера без діагностики. Якщо друк фіскального чека не відбувся, окремо перевір фіскальний статус — паперовий друк і фіскалізація не одне й те саме.',url:'https://knowledge-base.joinposter.com/uk-ua/troubleshooting-printer-not-working',source:'Що робити, якщо принтер часом не друкує чеки'},
