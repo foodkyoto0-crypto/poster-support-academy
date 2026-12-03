@@ -1292,8 +1292,7 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(localSto
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'
-</body></html>');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
   w.document.close();
   w.focus();
   w.print();
