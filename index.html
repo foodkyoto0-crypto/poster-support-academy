@@ -514,7 +514,31 @@ button:after,.btn:after{pointer-events:none!important}
  .card{padding:13px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>
+/* Warm animated gold shine on the existing academy title */
+header h1{
+  background-image:linear-gradient(105deg,#b87920 0%,#f6d58b 18%,#fff4cf 28%,#d69a38 42%,#ffe8a6 54%,#a96818 72%,#f5d18a 88%,#b87920 100%)!important;
+  background-size:260% 100%!important;
+  background-position:0% 50%;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:academy-title-appear .9s ease-out both,academy-gold-glint 3.8s ease-in-out 1s infinite!important;
+  filter:drop-shadow(0 0 9px rgba(231,177,83,.18));
+}
+header h1:before{
+  -webkit-text-fill-color:#17120b!important;
+}
+@keyframes academy-gold-glint{
+  0%,12%{background-position:0% 50%;filter:drop-shadow(0 0 5px rgba(231,177,83,.12))}
+  58%,100%{background-position:100% 50%;filter:drop-shadow(0 0 13px rgba(255,207,112,.38))}
+}
+@media(prefers-reduced-motion:reduce){
+  header h1{animation:none!important;background-position:50% 50%!important}
+}
+</style>
+</head><body>
 <header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
