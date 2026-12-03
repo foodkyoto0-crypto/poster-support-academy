@@ -1080,7 +1080,27 @@ html body header h1{
   html body header h1{animation:none!important;background-position:50% 50%!important}
 }
 </style>
-</body></html>');w.document.close();w.focus();w.print();}
+<style id="academy-continuous-metallic-flow">
+/* Constant moving metallic-gold gradient: no pulsing, fading, or glow */
+html body header h1{
+  background-image:linear-gradient(110deg,#946018 0%,#d99c3c 9%,#fff0b8 17%,#b87920 25%,#f4d58c 34%,#fff7d8 42%,#bd8128 51%,#e8b85e 60%,#fff0b8 68%,#a96d1c 77%,#f3d28a 86%,#fff5d0 93%,#946018 100%)!important;
+  background-size:350% 100%!important;
+  background-repeat:repeat!important;
+  background-position:0% 50%!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:academy-metallic-flow 4s linear infinite!important;
+  animation-play-state:running!important;
+  filter:none!important;
+  opacity:1!important;
+}
+@keyframes academy-metallic-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){
+  html body header h1{animation:academy-metallic-flow 4s linear infinite!important;animation-play-state:running!important;opacity:1!important}
+}
+</style></body></html>');w.document.close();w.focus();w.print();}
 var posterKnowledge=[
 {id:'receipt-status',cat:'Чеки та замовлення',title:'Як перевірити статус чека: відкритий чи закритий',keys:'чек статус відкритий закритий оплачений оплата замовлення не закрилось активний',summary:'Відкритий чек ще очікує оплату; закритий — оплату прийнято й замовлення завершене.',ask:['Який номер, час або сума чека?','Чи видно його серед відкритих замовлень на касі?','Чи була фактично прийнята оплата — готівкою або терміналом?','Чи є чек у Статистика → Чеки в адмін-панелі?'],steps:['Перевір статус у статистиці чеків або на касі.','Відкритий чек містить замовлення, але оплата ще не прийнята.','Закритий чек означає, що оплату прийнято.','Для аналізу відкрий деталі чека: склад, спосіб оплати та історію дій.'],reply:'Щоб перевірити ситуацію, підкажіть, будь ласка, приблизний час, суму та номер чека (якщо відомий). Також уточніть, чи приймали оплату на касі та чи відображається замовлення серед відкритих чеків.',warn:'Не проси клієнта повторно оплачувати замовлення, доки не перевірено статус першої оплати.',url:'https://knowledge-base.joinposter.com/uk-ua/what-are-the-receipt-statuses-and-how-to-check-them',source:'Які є статуси чеків та як їх перевірити'},
 {id:'receipt-print',cat:'Принтери та обладнання',title:'Не друкується гостьовий чек',keys:'чек друк принтер папір не друкує квитанція принтер мовчить порожній папір',summary:'Визначаємо, чи проблема у принтері, підключенні, призначенні друку або самому завданні.',ask:['Не друкується гостьовий чек чи кухонний талон?','Проблема на одній касі чи на всіх?','Яка модель принтера та тип підключення — LAN, USB чи інше?','Чи є живлення, папір та індикатори помилки?','Чи видно принтер у меню Пристрої?'],steps:['Перевір живлення принтера, наявність і правильне встановлення паперу.','Перевір кабель або мережеве підключення та індикатори LAN, якщо використовується Ethernet.','У Poster відкрий меню Пристрої та перевір, чи є принтер у списку.','Перевір, чи призначено йому друк чеків, а не лише цехів, або навпаки.','Якщо доступно, надрукуй тестовий чек. За потреби перевір сумісність моделі й спосіб підключення за офіційною інструкцією.'],reply:'Допоможу перевірити друк. Підкажіть, будь ласка, це гостьовий чек чи замовлення на кухню? Яка модель принтера, як він підключений і чи відображається в Poster у розділі «Пристрої»?',warn:'Не радь перевстановлювати застосунок або скидати налаштування принтера без діагностики. Якщо друк фіскального чека не відбувся, окремо перевір фіскальний статус — паперовий друк і фіскалізація не одне й те саме.',url:'https://knowledge-base.joinposter.com/uk-ua/troubleshooting-printer-not-working',source:'Що робити, якщо принтер часом не друкує чеки'},
