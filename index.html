@@ -646,52 +646,27 @@ html body header .wrap h1{
 @media(max-width:520px){.option.selected{padding-right:12px!important;padding-bottom:35px!important}.option.selected:after{top:auto;bottom:7px;left:10px;right:auto;transform:none}}
 </style>
 <style id="poster-holiday-decorations">
-
-/* Brand mark: oval medallion aligned with the title text */
-header h1{display:flex!important;align-items:center!important;gap:13px!important}
-.poster-logo-mark{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 54px!important;width:54px!important;height:46px!important;min-width:54px!important;
- border-radius:50%!important;overflow:visible!important;align-self:center!important;
- background:linear-gradient(145deg,#ffe39a 0%,#f3b64e 55%,#d88a2d 100%)!important;
- border:1px solid #ffe9b7!important;color:#241708!important;
- box-shadow:0 5px 20px rgba(235,173,70,.32),inset 0 1px 0 rgba(255,255,255,.55)!important;
-}
+header{position:relative!important;padding-top:82px!important}header .wrap{position:relative;z-index:2}
+header h1{display:flex!important;align-items:center!important;gap:13px!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:800!important;letter-spacing:-.035em!important}
+.poster-logo-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 54px!important;width:54px!important;height:46px!important;min-width:54px!important;border-radius:50%!important;overflow:visible!important;align-self:center!important;background:linear-gradient(145deg,#ffe39a 0%,#f3b64e 55%,#d88a2d 100%)!important;border:1px solid #ffe9b7!important;color:#241708!important;box-shadow:0 5px 20px rgba(235,173,70,.32),inset 0 1px 0 rgba(255,255,255,.55)!important}
 .poster-logo-letter{display:block!important;position:relative!important;z-index:2!important;color:#241708!important;font-family:Arial,Helvetica,sans-serif!important;font-size:30px!important;font-weight:950!important;line-height:1!important;letter-spacing:-.07em!important;text-shadow:0 1px 0 rgba(255,255,255,.3)!important}
-.poster-title-text{display:inline-block;min-width:0;align-self:center}
-@media(max-width:760px){header h1{align-items:center!important;gap:10px!important}.poster-logo-mark{flex-basis:47px!important;width:47px!important;min-width:47px!important;height:41px!important}.poster-logo-letter{font-size:27px!important}}
-@media(max-width:420px){header h1{align-items:center!important;font-size:24px!important}.poster-logo-mark{flex-basis:42px!important;width:42px!important;min-width:42px!important;height:37px!important}.poster-logo-letter{font-size:24px!important}}
-
-/* Subtle festive season layer */
-.poster-holiday-garland{position:fixed;z-index:99996;top:0;left:0;width:100%;height:66px;pointer-events:none;overflow:hidden}
-.poster-holiday-garland:before{content:"";position:absolute;left:-3%;top:-19px;width:106%;height:56px;border-bottom:3px solid rgba(31,76,53,.95);border-radius:0 0 50% 50%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.poster-holiday-garland .poster-bulb{position:absolute;top:var(--top);left:var(--left);width:9px;height:12px;border-radius:50% 50% 45% 45%;background:var(--bulb);box-shadow:0 0 9px var(--bulb),0 0 16px color-mix(in srgb,var(--bulb) 55%,transparent);animation:posterBulbGlow 1.9s ease-in-out var(--delay) infinite alternate;transform:rotate(var(--tilt))}
-@keyframes posterBulbGlow{from{opacity:.62;filter:brightness(.88)}to{opacity:1;filter:brightness(1.3)}}
-.poster-snowfall{position:fixed;inset:0;z-index:99997;overflow:hidden;pointer-events:none}
-.poster-snowfall span{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);line-height:1;color:rgba(255,255,255,.82);text-shadow:0 0 8px rgba(210,235,255,.45);opacity:var(--opacity,.8);animation:posterSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}
+.poster-title-text{display:inline-block;min-width:0;align-self:center;color:#fff4df!important;text-shadow:0 2px 20px rgba(242,162,58,.16)}.poster-title-text:after{content:"  ✦  ❄";display:inline-block;color:#ffd27b;font-family:Georgia,serif;font-size:.62em;letter-spacing:.16em;vertical-align:middle;text-shadow:0 0 12px rgba(255,211,125,.6)}
+header .wrap>p{max-width:760px;margin:12px 0 0!important;padding-left:2px;color:#d4c6ad!important;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(16px,2vw,19px)!important;font-style:italic!important;line-height:1.55!important;letter-spacing:.015em!important;text-shadow:0 1px 12px rgba(242,162,58,.12)}header .wrap>p:before{content:"✧  ";color:#ffd27b;font-style:normal}header .wrap>p:after{content:"  ❄";color:#b9dfff;font-style:normal}
+.poster-holiday-garland{position:absolute;z-index:3;top:0;left:0;width:100%;height:54px;pointer-events:none;overflow:hidden}.poster-holiday-garland:before{content:"";position:absolute;left:-2%;top:-22px;width:104%;height:50px;border-bottom:3px solid #2e8054;border-radius:0 0 50% 50%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+.poster-holiday-garland .poster-bulb{position:absolute;top:var(--top);left:var(--left);width:10px;height:14px;border-radius:50% 50% 45% 45%;background:var(--bulb);border:1px solid rgba(255,255,255,.55);box-shadow:0 0 8px 2px var(--bulb),0 0 17px 4px color-mix(in srgb,var(--bulb) 72%,transparent);animation:posterBulbGlow 1.8s ease-in-out var(--delay) infinite alternate;transform:rotate(var(--tilt))}
+@keyframes posterBulbGlow{from{opacity:.9;filter:brightness(1.08)}to{opacity:1;filter:brightness(1.55)}}
+.poster-hat-decor{position:absolute;z-index:4;right:clamp(18px,5vw,70px);top:57px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}.poster-santa-hat{position:relative;display:block;width:25px;height:22px;transform:rotate(-13deg)}.poster-santa-hat:before{content:"";position:absolute;left:3px;top:2px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:19px solid #d83b42;filter:drop-shadow(0 2px 2px #0008)}.poster-santa-hat:after{content:"";position:absolute;left:1px;bottom:1px;width:23px;height:6px;border-radius:5px;background:#fff7e9;box-shadow:0 1px 3px #0008}.poster-santa-hat i{position:absolute;right:0;top:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff;z-index:1}.poster-santa-hat.second{transform:rotate(12deg) scale(.82);margin-bottom:-4px}
+.poster-snowfall{position:fixed;inset:0;z-index:99997;overflow:hidden;pointer-events:none}.poster-snowfall span{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);line-height:1;color:rgba(255,255,255,.82);text-shadow:0 0 8px rgba(210,235,255,.45);opacity:var(--opacity,.8);animation:posterSnowFall var(--duration) linear var(--delay) infinite;will-change:transform}
 @keyframes posterSnowFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}50%{transform:translate3d(var(--drift),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift) * -.55),112vh,0) rotate(360deg)}}
-.golden-welcome-festive{display:flex;justify-content:center;align-items:center;gap:13px;margin:0 auto 12px;color:#f4d783;font-size:24px;line-height:1;letter-spacing:2px;text-shadow:0 2px 12px rgba(245,198,91,.3)}
-.golden-welcome-festive.bottom{margin:17px auto 0;font-size:19px;opacity:.92}
-#goldenHeartWelcome .golden-welcome-card{position:relative}
-#goldenHeartWelcome .golden-welcome-card:before{content:"";position:absolute;top:9px;left:18px;right:18px;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#e4bd65 12%,#fff0b4 50%,#e4bd65 88%,transparent);opacity:.8}
-@media(max-width:480px){.poster-holiday-garland{height:54px}.poster-holiday-garland:before{top:-23px}.poster-holiday-garland .poster-bulb{width:7px;height:9px}.golden-welcome-festive{font-size:20px;gap:9px}.golden-welcome-festive.bottom{font-size:17px}}
+.golden-welcome-festive{display:flex;justify-content:center;align-items:center;gap:13px;margin:0 auto 12px;color:#f4d783;font-size:24px;line-height:1;letter-spacing:2px;text-shadow:0 2px 12px rgba(245,198,91,.3)}.golden-welcome-festive.bottom{margin:17px auto 0;font-size:19px;opacity:.92}
+#goldenHeartWelcome .golden-welcome-card{position:relative}#goldenHeartWelcome .golden-welcome-card:before{content:"";position:absolute;top:9px;left:18px;right:18px;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#e4bd65 12%,#fff0b4 50%,#e4bd65 88%,transparent);opacity:.8}
+@media(max-width:760px){header{padding-top:76px!important}header h1{align-items:center!important;gap:10px!important}.poster-logo-mark{flex-basis:47px!important;width:47px!important;min-width:47px!important;height:41px!important}.poster-logo-letter{font-size:27px!important}.poster-hat-decor{top:54px;right:18px;transform:scale(.88);transform-origin:top right}}
+@media(max-width:480px){header{padding-top:72px!important}.poster-holiday-garland{height:48px}.poster-holiday-garland .poster-bulb{width:8px;height:11px}.golden-welcome-festive{font-size:20px;gap:9px}.golden-welcome-festive.bottom{font-size:17px}.poster-hat-decor{right:12px;top:51px;transform:scale(.72);opacity:.9}header .wrap>p{font-size:15px!important;padding-right:4px}}
+@media(max-width:360px){.poster-hat-decor{display:none}header h1{font-size:22px!important}}
 @media(prefers-reduced-motion:reduce){.poster-snowfall span,.poster-holiday-garland .poster-bulb{animation:none!important}.poster-snowfall span{display:none}}
-
 </style>
 </head><body>
-<div class="poster-holiday-garland" aria-hidden="true">
- <span class="poster-bulb" style="--left:4%;--top:24px;--bulb:#ff6b6b;--delay:-.2s;--tilt:-12deg"></span>
- <span class="poster-bulb" style="--left:12%;--top:31px;--bulb:#ffd166;--delay:-1s;--tilt:8deg"></span>
- <span class="poster-bulb" style="--left:21%;--top:38px;--bulb:#78d6a3;--delay:-.6s;--tilt:-8deg"></span>
- <span class="poster-bulb" style="--left:30%;--top:42px;--bulb:#8bc5ff;--delay:-1.4s;--tilt:10deg"></span>
- <span class="poster-bulb" style="--left:40%;--top:45px;--bulb:#ff7777;--delay:-.4s;--tilt:-6deg"></span>
- <span class="poster-bulb" style="--left:50%;--top:47px;--bulb:#ffe08a;--delay:-1.2s;--tilt:7deg"></span>
- <span class="poster-bulb" style="--left:60%;--top:45px;--bulb:#7ed6a5;--delay:-.8s;--tilt:-8deg"></span>
- <span class="poster-bulb" style="--left:70%;--top:41px;--bulb:#91c6ff;--delay:-1.6s;--tilt:9deg"></span>
- <span class="poster-bulb" style="--left:80%;--top:35px;--bulb:#ff7777;--delay:-.5s;--tilt:-7deg"></span>
- <span class="poster-bulb" style="--left:90%;--top:27px;--bulb:#ffd166;--delay:-1.1s;--tilt:8deg"></span>
- <span class="poster-bulb" style="--left:97%;--top:22px;--bulb:#78d6a3;--delay:-.3s;--tilt:-10deg"></span>
-</div>
+
 <div class="poster-snowfall" aria-hidden="true">
  <span style="--x:3%;--size:15px;--duration:13s;--delay:-8s;--drift:24px">❄</span>
  <span style="--x:8%;--size:10px;--duration:17s;--delay:-3s;--drift:-18px">❅</span>
@@ -712,7 +687,7 @@ header h1{display:flex!important;align-items:center!important;gap:13px!important
  <span style="--x:97%;--size:9px;--duration:21s;--delay:-9s;--drift:15px">❄</span>
 </div>
 
-<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<header><div class="poster-holiday-garland" aria-hidden="true"><span class="poster-bulb" style="--left:4%;--top:27px;--bulb:#ff626e;--delay:-.2s;--tilt:-8deg"></span><span class="poster-bulb" style="--left:13%;--top:31px;--bulb:#ffd45f;--delay:-1s;--tilt:5deg"></span><span class="poster-bulb" style="--left:22%;--top:35px;--bulb:#6ff0a8;--delay:-.6s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:31%;--top:38px;--bulb:#7dc8ff;--delay:-1.4s;--tilt:5deg"></span><span class="poster-bulb" style="--left:40%;--top:40px;--bulb:#ff626e;--delay:-.4s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:50%;--top:41px;--bulb:#ffe58a;--delay:-1.2s;--tilt:4deg"></span><span class="poster-bulb" style="--left:60%;--top:40px;--bulb:#6ff0a8;--delay:-.8s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:69%;--top:38px;--bulb:#7dc8ff;--delay:-1.6s;--tilt:5deg"></span><span class="poster-bulb" style="--left:78%;--top:35px;--bulb:#ff626e;--delay:-.5s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:87%;--top:31px;--bulb:#ffd45f;--delay:-1.1s;--tilt:5deg"></span><span class="poster-bulb" style="--left:96%;--top:27px;--bulb:#6ff0a8;--delay:-.3s;--tilt:-5deg"></span></div><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><div class="poster-hat-decor" aria-hidden="true"><span class="poster-santa-hat"><i></i></span><span class="poster-santa-hat second"><i></i></span></div><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
