@@ -538,6 +538,29 @@ header h1:before{
   header h1{animation:none!important;background-position:50% 50%!important}
 }
 </style>
+<style id="poster-gold-flow-v2">
+/* New gold-metal animation on the original heading: a continuous moving ribbon */
+html body header .wrap h1{
+  background:linear-gradient(100deg,
+    #87520f 0%,#c58a2c 12%,#f7d77e 24%,#fff4c7 31%,
+    #d6a13e 40%,#9b641b 52%,#e9bd59 64%,#fff0b0 74%,
+    #bd8127 86%,#f3d17a 94%,#87520f 100%)!important;
+  background-size:250% 100%!important;
+  background-position:0% 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:transparent!important;
+  animation:poster-gold-ribbon-v2 3.6s linear infinite!important;
+  filter:none!important;
+  opacity:1!important;
+}
+@keyframes poster-gold-ribbon-v2{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+</style>
 </head><body>
 <header><div class="wrap" style="padding:0 16px"><span class="tag">РОБОЧИЙ КАБІНЕТ</span><h1>Poster Support Academy для Золотенької</h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
