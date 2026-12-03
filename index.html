@@ -760,9 +760,28 @@ header p:after{content:"  ✧";color:#e8bd79;font-style:normal}
 @keyframes ornamentSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media(max-width:600px){#poster-xmas-decor .xmas-ornament{width:17px;height:27px}#poster-xmas-decor .ornament-left{left:5px}#poster-xmas-decor .ornament-right{right:5px}#poster-xmas-decor .xmas-side-sparkle{font-size:16px;opacity:.38}}
 @media(prefers-reduced-motion:reduce){#poster-xmas-decor .xmas-ornament{animation:none!important}}
+/* Final Christmas polish: hat sits on the Poster P, side ornaments removed, heading accents spaced */
+#poster-xmas-decor .xmas-ornament{display:none!important}
+.poster-logo-mark{overflow:visible!important;position:relative!important}
+.poster-logo-mark .poster-santa-hat{
+ display:block!important;left:17px!important;top:-10px!important;
+ width:27px!important;height:22px!important;
+ transform:rotate(12deg)!important;transform-origin:55% 90%!important;
+ z-index:5!important;opacity:1!important;
+}
+.poster-logo-mark .poster-santa-hat i{left:5px!important;top:1px!important;width:19px!important;height:16px!important}
+.poster-logo-mark .poster-santa-hat b{left:2px!important;bottom:1px!important;width:23px!important;height:6px!important}
+.poster-logo-mark .poster-santa-hat b:after{right:-4px!important;top:-13px!important;width:8px!important;height:8px!important}
+.page:not(.hidden) h2:after{content:"✧  ❄"!important;margin-left:.65em!important;letter-spacing:.12em!important;vertical-align:middle!important}
+@media(max-width:760px){
+ .poster-logo-mark .poster-santa-hat{left:14px!important;top:-8px!important;transform:rotate(12deg) scale(.9)!important}
+}
+@media(max-width:390px){
+ .poster-logo-mark .poster-santa-hat{left:12px!important;top:-7px!important;transform:rotate(12deg) scale(.82)!important}
+}
 </style>
 </head><body>
-<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div><span class="poster-santa-hat poster-header-hat" aria-hidden="true"><i></i><b></b></span></header>
+<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b><span class="poster-santa-hat" aria-hidden="true"><i></i><b></b></span></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
 </nav><main>
@@ -1418,7 +1437,7 @@ function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHear
  function addAcademyChristmasDecor(){
   if(!document.body||document.getElementById('poster-xmas-decor'))return;
   var layer=document.createElement('div');layer.id='poster-xmas-decor';layer.setAttribute('aria-hidden','true');
-  ['ornament-left','ornament-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-ornament '+cls;layer.appendChild(item);});
+  /* Removed the hanging side ornaments for a cleaner garland */
   ['sparkle-left','sparkle-right'].forEach(function(cls){var item=document.createElement('span');item.className='xmas-side-sparkle '+cls;item.textContent='✧';layer.appendChild(item);});
   document.body.appendChild(layer);
  }
