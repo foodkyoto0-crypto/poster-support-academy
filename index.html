@@ -705,10 +705,15 @@ button:disabled:after{opacity:.45}
 .poster-logo-letter{position:relative;z-index:6;background:linear-gradient(155deg,#fff 0%,#e9fbff 38%,#a9dff7 68%,#fff 100%)!important;background-size:180% 180%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#f5fdff!important;text-shadow:0 0 5px rgba(255,255,255,.95),0 0 11px rgba(179,231,255,.8)!important;animation:posterLetterShimmer 2.8s ease-in-out infinite}
 @keyframes posterFrostSparkle{from{opacity:.55;transform:rotate(-12deg) scale(.9)}to{opacity:1;transform:rotate(12deg) scale(1.12)}}
 @keyframes posterLetterShimmer{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 2px rgba(255,255,255,.4))}50%{background-position:100% 50%;filter:drop-shadow(0 0 8px rgba(208,244,255,.95))}}
-/* Both garlands blink clearly, with individually staggered lights */
-@keyframes posterBulbBlink{0%,100%{opacity:.48;filter:brightness(.72) saturate(.9);box-shadow:0 0 2px 1px var(--bulb)}50%{opacity:1;filter:brightness(1.9) saturate(1.35);box-shadow:0 0 10px 4px var(--bulb),0 0 19px 6px var(--bulb)}}
-.poster-holiday-garland .poster-bulb{animation:posterBulbBlink 1.05s ease-in-out var(--delay) infinite!important}
-.poster-popup-garland span{animation:posterBulbBlink 1s ease-in-out infinite!important}
+/* Gentle, warm twinkling on both garlands — festive, not glaring */
+@keyframes posterBulbBlink{0%,100%{opacity:.72;filter:brightness(.88) saturate(.92);box-shadow:0 0 3px 1px rgba(255,255,255,.12),0 0 3px 1px var(--bulb)}50%{opacity:.96;filter:brightness(1.28) saturate(1.08);box-shadow:0 0 6px 2px var(--bulb),0 0 10px 2px rgba(255,255,255,.12)}}
+.poster-holiday-garland .poster-bulb{animation:posterBulbBlink 1.8s ease-in-out var(--delay) infinite!important}
+.poster-popup-garland span{animation:posterBulbBlink 1.75s ease-in-out infinite!important}
+/* Make the P badge feel like a tiny New Year ornament */
+.poster-logo-mark{border:2px solid #e8c879!important;background:radial-gradient(circle at 30% 20%,#397d67 0%,#14513f 52%,#0b352d 100%)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.38),inset 0 -5px 12px rgba(0,0,0,.3),0 0 0 2px rgba(197,52,59,.55),0 0 12px rgba(237,208,137,.42)!important}
+.poster-logo-mark:before{content:"❄"!important;left:2px!important;top:0!important;color:#fff!important;font-size:12px!important;text-shadow:0 0 5px #fff,0 0 9px #bcecff!important}
+.poster-logo-mark:after{inset:3px!important;border:1px solid rgba(245,213,142,.78)!important;background:radial-gradient(circle at 72% 22%,rgba(255,255,255,.45),transparent 24%),radial-gradient(circle at 25% 78%,rgba(222,65,73,.35),transparent 32%)!important}
+.poster-logo-letter{background:linear-gradient(145deg,#fff9df 0%,#f5d98b 32%,#fff 52%,#dcefff 72%,#f5d98b 100%)!important;background-size:200% 200%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#fff!important;text-shadow:0 0 5px rgba(255,255,255,.8),0 0 10px rgba(248,220,154,.5)!important}
 .poster-popup-garland span:nth-child(1){animation-delay:-.1s!important}.poster-popup-garland span:nth-child(2){animation-delay:-.65s!important}.poster-popup-garland span:nth-child(3){animation-delay:-.35s!important}.poster-popup-garland span:nth-child(4){animation-delay:-.8s!important}.poster-popup-garland span:nth-child(5){animation-delay:-.5s!important}.poster-popup-garland span:nth-child(6){animation-delay:-.2s!important}
 @media(max-width:760px){.poster-holiday-garland{height:46px!important}.poster-logo-mark:before{font-size:11px;left:2px;top:1px}}
 @media(prefers-reduced-motion:reduce){.poster-holiday-garland:before,.poster-holiday-garland .poster-bulb,.poster-popup-garland:before,.poster-popup-garland span,.poster-logo-mark:before,.poster-logo-letter{animation:none!important}}
