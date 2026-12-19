@@ -1447,13 +1447,15 @@ function academyInitModules(){initKnowledge();academyRenderParallel();academyRen
 
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
 
-/* DEMO LOGIN — відкриті тестові дані у вихідному коді. */
+/* DEMO LOGIN — два локальні тестові акаунти. */
 var POSTER_LOGIN='lena';
 var POSTER_PASSWORD='0000';
+var POSTER_SECOND_LOGIN='poster';
+var POSTER_SECOND_PASSWORD='1234';
 var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
 var POSTER_PASSWORD_KEY='posterAcademy.password.lena';
+var POSTER_SECOND_PASSWORD_KEY='posterAcademy.password.poster';
 var POSTER_PASSWORD_RESET_KEY='posterAcademy.password.defaultReset.v1';
-/* One-time repair: restore the agreed default after a stale locally changed password. */
 try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setItem(POSTER_PASSWORD_KEY,'0000');localStorage.setItem(POSTER_PASSWORD_RESET_KEY,'1');}}catch(err){}
 (function(){
  var gate=document.getElementById('academyAuthGate');
@@ -1466,35 +1468,33 @@ try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setIt
  var changeCancel=document.getElementById('academyCancelPasswordChange');
  var changeMsg=document.getElementById('academyPasswordChangeMessage');
  function currentPassword(){try{return localStorage.getItem(POSTER_PASSWORD_KEY)||POSTER_PASSWORD;}catch(err){return POSTER_PASSWORD;}}
+ function secondPassword(){try{return localStorage.getItem(POSTER_SECOND_PASSWORD_KEY)||POSTER_SECOND_PASSWORD;}catch(err){return POSTER_SECOND_PASSWORD;}}
  function changeMessage(t,ok){if(changeMsg){changeMsg.textContent=t||'';changeMsg.className='auth-change-message'+(ok?' ok':'');}}
  function message(t,ok){if(!msg)return;msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
- function enter(){
-  /* Safari may restrict localStorage; do not block the current login session. */
-  try{localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');}catch(err){}
-  try{localStorage.setItem(academyCurrentUserKey,'lena');}catch(err){}
-  academyStoragePrefix='posterAcademy.user.lena.';
-  if(signed)signed.textContent='Увійшли: lena';
+ function enter(username){
+  username=username||'lena';
+  try{localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');localStorage.setItem(academyCurrentUserKey,username);}catch(err){}
+  academyStoragePrefix='posterAcademy.user.'+username+'.';
+  if(signed)signed.textContent='Увійшли: '+username;
   if(gate)gate.hidden=true;
   var welcome=document.getElementById('goldenHeartWelcome');
   if(welcome&&welcome.parentNode)welcome.parentNode.removeChild(welcome);
   document.body.classList.add('academy-auth-ready');
  }
  function showLogin(){if(gate)gate.hidden=false;document.body.classList.remove('academy-auth-ready');}
- var active=false;
- try{active=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';}catch(err){}
- if(active)enter();else showLogin();
+ var active=false, savedUser='lena';
+ try{active=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';savedUser=localStorage.getItem(academyCurrentUserKey)||'lena';}catch(err){}
+ if(active)enter(savedUser);else showLogin();
  function attemptLogin(ev){
   if(ev)ev.preventDefault();
   var loginInput=document.getElementById('academyAuthEmail');
   var passwordInput=document.getElementById('academyAuthPassword');
   var login=(loginInput&&loginInput.value||'').trim().toLowerCase();
   var password=passwordInput&&passwordInput.value||'';
-  if(login!==POSTER_LOGIN||(password!==currentPassword()&&password!==POSTER_PASSWORD)){
-   message('Неправильний пароль.',false);
-   return false;
-  }
+  var valid=(login===POSTER_LOGIN&&(password===currentPassword()||password===POSTER_PASSWORD))||(login===POSTER_SECOND_LOGIN&&password===secondPassword());
+  if(!valid){message('Неправильний пароль.',false);return false;}
   message('Вхід успішний ✓',true);
-  enter();
+  enter(login);
   return false;
  }
  if(form)form.addEventListener('submit',attemptLogin);
