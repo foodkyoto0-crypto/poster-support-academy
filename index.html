@@ -767,6 +767,11 @@ html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#acade
 </div>
 
 <header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><div class="poster-hat-decor" aria-hidden="true"><span class="poster-santa-hat"><i></i></span><span class="poster-santa-hat second"><i></i></span></div><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<a class="poster-bot-launch" href="https://zolotenka.joinposter.com/manage/postie?url=/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити офіційний бот Poster">
+  <span class="poster-bot-icon" aria-hidden="true">✦</span>
+  <span class="poster-bot-copy"><strong>ОФІЦІЙНИЙ БОТ POSTER</strong><small>Натисни, щоб перейти до бота підтримки Poster</small></span>
+  <span class="poster-bot-arrow" aria-hidden="true">↗</span>
+</a>
 <div id="academyUserBar"><span class="auth-user" id="academySignedInAs">Перевірка облікового запису…</span><button type="button" id="academySignOut">Вийти</button></div>
 <div class="wrap"><div class="layout"><nav id="nav">
 <button class="active" data-page="home">📘 Основи Poster</button><button data-page="profession">👩‍💻 Професія</button><button data-page="theory">📚 Методичка</button><button data-page="quiz">🧠 Тести</button><button data-page="cases">💬 Практичні кейси</button><button data-page="simulator">🖥️ Робочий кабінет</button><button data-page="check">✅ Чекліст</button><button data-page="sources">🔎 Джерела</button><button data-page="parallel">🗂️ Кілька чатів</button><button data-page="diagnostics">🧩 Діагностика</button><button data-page="replies">✍️ Бібліотека відповідей</button><button data-page="escalation">🚨 Ескалація</button><button data-page="handover">🔄 Передача зміни</button><button data-page="glossary">📖 Словник</button><button data-page="exam">🎓 Фінальний іспит</button><button data-page="knowledge">📚 База знань Poster</button>
@@ -1307,7 +1312,22 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(academyS
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}
+/* Official Poster bot shortcut */
+.poster-bot-launch{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:16px;max-width:1180px;margin:22px auto 26px;padding:21px 24px;border:1px solid rgba(255,196,105,.72);border-radius:20px;background:linear-gradient(110deg,#38240f 0%,#78501d 48%,#34210f 100%);color:#fff7e8;text-decoration:none;box-shadow:0 0 18px rgba(255,177,67,.34),0 0 42px rgba(255,177,67,.18),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;animation:posterBotGlow 2.8s ease-in-out infinite}
+.poster-bot-launch:before{content:"";position:absolute;inset:-60% -30%;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.22) 49%,transparent 60%);transform:translateX(-70%);animation:posterBotShine 4s ease-in-out infinite}
+.poster-bot-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:rgba(255,224,174,.14);border:1px solid rgba(255,222,170,.4);font-size:29px}
+.poster-bot-copy{display:flex;flex-direction:column;gap:4px;text-align:left}
+.poster-bot-copy strong{font-size:clamp(16px,2.5vw,21px);letter-spacing:.055em}
+.poster-bot-copy small{font-size:13px;color:#f5d7aa}
+.poster-bot-arrow{margin-left:auto;font-size:28px;color:#ffcf86}
+.poster-bot-launch:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(255,177,67,.48),0 0 54px rgba(255,177,67,.24)}
+@keyframes posterBotGlow{0%,100%{box-shadow:0 0 14px rgba(255,177,67,.28),0 0 34px rgba(255,177,67,.14),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 0 23px rgba(255,190,91,.48),0 0 52px rgba(255,177,67,.24),inset 0 1px 0 rgba(255,255,255,.22)}}
+@keyframes posterBotShine{0%,35%{transform:translateX(-75%)}75%,100%{transform:translateX(75%)}}
+@media(max-width:760px){.poster-bot-launch{margin:16px 12px 20px;padding:16px 14px;gap:11px;border-radius:16px}.poster-bot-icon{width:46px;height:46px;flex-basis:46px;font-size:25px}.poster-bot-copy small{font-size:11px}.poster-bot-arrow{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.poster-bot-launch,.poster-bot-launch:before{animation:none}}
+
+</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
   w.document.close();
   w.focus();
   w.print();
