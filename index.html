@@ -1440,6 +1440,9 @@ var POSTER_LOGIN='lena';
 var POSTER_PASSWORD='0000';
 var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
 var POSTER_PASSWORD_KEY='posterAcademy.password.lena';
+var POSTER_PASSWORD_RESET_KEY='posterAcademy.password.defaultReset.v1';
+/* One-time repair: restore the agreed default after a stale locally changed password. */
+try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setItem(POSTER_PASSWORD_KEY,'0000');localStorage.setItem(POSTER_PASSWORD_RESET_KEY,'1');}}catch(err){}
 (function(){
  var gate=document.getElementById('academyAuthGate');
  var form=document.getElementById('academyAuthForm');
@@ -1468,13 +1471,26 @@ var POSTER_PASSWORD_KEY='posterAcademy.password.lena';
  var active=false;
  try{active=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';}catch(err){}
  if(active)enter();else showLogin();
- if(form)form.addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var login=(document.getElementById('academyAuthEmail').value||'').trim().toLowerCase();
-  var password=document.getElementById('academyAuthPassword').value||'';
-  if(login!==POSTER_LOGIN||password!==currentPassword()){message('Неправильний логін або пароль.',false);return;}
+ function attemptLogin(ev){
+  if(ev)ev.preventDefault();
+  var loginInput=document.getElementById('academyAuthEmail');
+  var passwordInput=document.getElementById('academyAuthPassword');
+  var login=(loginInput&&loginInput.value||'').trim().toLowerCase();
+  var password=passwordInput&&passwordInput.value||'';
+  if(login!==POSTER_LOGIN||password!==currentPassword()){
+   message('Неправильний логін або пароль. Перевір логін lena та пароль 0000.',false);
+   return false;
+  }
   message('Вхід успішний ✓',true);
   enter();
+  return false;
+ }
+ if(form)form.addEventListener('submit',attemptLogin);
+ var submitButton=document.getElementById('academyAuthSubmit');
+ if(submitButton)submitButton.addEventListener('click',function(ev){
+  /* Fallback for mobile Safari if native form submission is interrupted. */
+  if(ev)ev.preventDefault();
+  attemptLogin(ev);
  });
  if(changeToggle&&changeForm)changeToggle.addEventListener('click',function(){
   changeForm.hidden=!changeForm.hidden;
