@@ -724,6 +724,7 @@ button:disabled:after{opacity:.45}
 #academyAuthGate[hidden]{display:none!important}#academyAuthGate .auth-card{width:min(100%,440px);padding:30px 26px;border:1px solid rgba(242,177,91,.38);border-radius:24px;background:linear-gradient(150deg,#1a202b,#0e121a);box-shadow:0 28px 100px #000b,0 0 45px #e7a34a18;animation:authEnter .65s cubic-bezier(.2,.8,.2,1) both;text-align:center}
 #academyAuthGate .auth-mark{width:72px;height:72px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;border:1px solid #e7b66b;color:#ffd68d;font-size:34px;font-weight:900;background:radial-gradient(circle,#51402b,#171b22 70%);box-shadow:0 0 28px #e7a34a30}
 #academyAuthGate h2{font-size:25px;color:#ffe0a8;margin:0 0 5px}#academyAuthGate p{color:#aeb7c5;font-size:13px;margin:6px 0 18px}#academyAuthGate label{display:block;text-align:left;color:#d8deea;font-size:12px;font-weight:700;margin:13px 0}#academyAuthGate input{margin-top:6px;background:#090e17;border-color:#41495a}#academyAuthGate .auth-submit{width:100%;margin-top:12px;background:linear-gradient(100deg,#b9782e,#f3c477,#bd7b31);color:#17120b;font-weight:900;letter-spacing:.04em;min-height:48px}#academyAuthGate .auth-message{min-height:20px;margin:12px 0 0;color:#ff9ca8;font-size:12px}#academyAuthGate .auth-message.ok{color:#8fe2b8}#academyAuthGate .auth-foot{font-size:10px;color:#737f91;margin:15px 0 0}
+#academyAuthGate .auth-secondary{width:100%;margin-top:10px;min-height:42px;border:1px solid rgba(231,182,107,.55);border-radius:12px;background:#202735;color:#f3d49c;font-weight:700;cursor:pointer}#academyPasswordChange{margin-top:16px;padding:14px;border:1px solid rgba(231,182,107,.28);border-radius:15px;background:#111823;text-align:left}#academyPasswordChange[hidden]{display:none!important}#academyPasswordChange label{margin:9px 0}#academyPasswordChange .auth-change-actions{display:flex;gap:8px}#academyPasswordChange .auth-change-actions button{flex:1;min-width:0;padding:10px 8px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}#academyPasswordChange .auth-change-save{background:linear-gradient(100deg,#b9782e,#f3c477);color:#17120b;border:0}#academyPasswordChange .auth-change-cancel{background:#252d3a;color:#e6d6b8;border:1px solid #515b6b}#academyPasswordChange .auth-change-message{min-height:18px;margin:8px 0 0;font-size:11px;color:#ff9ca8}#academyPasswordChange .auth-change-message.ok{color:#8fe2b8}
 #academyUserBar{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin:14px auto 0;max-width:1180px;padding:0 18px}#academyUserBar .auth-user{font-size:12px;color:#e7c58f}#academyUserBar button{padding:8px 13px;background:#272d38;border:1px solid #8e693d;color:#f4d39d;font-size:12px}
 body:not(.academy-auth-ready){overflow:hidden}#academyAuthGate:not([hidden])~*{pointer-events:none}
 @keyframes authEnter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -738,6 +739,8 @@ html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#acade
 <div id="academyAuthGate" role="dialog" aria-modal="true" aria-labelledby="academyAuthTitle">
  <div class="auth-card"><div class="auth-mark">П</div><h2 id="academyAuthTitle">Poster Support Academy</h2><p>Особистий кабінет навчання</p>
  <form id="academyAuthForm"><label>Логін<input id="academyAuthEmail" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Введіть логін" required></label><label>Пароль<input id="academyAuthPassword" type="password" autocomplete="current-password" placeholder="Введіть пароль" required></label><button class="auth-submit" id="academyAuthSubmit" type="submit">УВІЙТИ ДО АКАДЕМІЇ</button></form>
+ <button class="auth-secondary" id="academyShowPasswordChange" type="button">ЗМІНИТИ ПАРОЛЬ</button>
+ <form id="academyPasswordChange" hidden><label>Поточний пароль<input id="academyCurrentPassword" type="password" autocomplete="current-password" placeholder="Поточний пароль" required></label><label>Новий пароль<input id="academyNewPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Новий пароль (від 4 символів)" required></label><label>Повторіть новий пароль<input id="academyConfirmPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Повторіть новий пароль" required></label><div class="auth-change-actions"><button class="auth-change-save" type="submit">ЗБЕРЕГТИ</button><button class="auth-change-cancel" id="academyCancelPasswordChange" type="button">СКАСУВАТИ</button></div><div id="academyPasswordChangeMessage" class="auth-change-message" role="status" aria-live="polite"></div></form>
  <div id="academyAuthMessage" class="auth-message" role="status" aria-live="polite"></div><div class="auth-foot">Доступ лише для зареєстрованих користувачів</div></div>
 </div>
 <div class="poster-holiday-garland" aria-hidden="true"><span class="poster-bulb" style="--left:4%;--top:26px;--bulb:#ff626e;--delay:-.2s;--tilt:-8deg"></span><span class="poster-bulb" style="--left:13%;--top:26px;--bulb:#ffd45f;--delay:-1s;--tilt:5deg"></span><span class="poster-bulb" style="--left:22%;--top:26px;--bulb:#6ff0a8;--delay:-.6s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:31%;--top:26px;--bulb:#7dc8ff;--delay:-1.4s;--tilt:5deg"></span><span class="poster-bulb" style="--left:40%;--top:26px;--bulb:#ff626e;--delay:-.4s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:50%;--top:26px;--bulb:#ffe58a;--delay:-1.2s;--tilt:4deg"></span><span class="poster-bulb" style="--left:60%;--top:26px;--bulb:#6ff0a8;--delay:-.8s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:69%;--top:26px;--bulb:#7dc8ff;--delay:-1.6s;--tilt:5deg"></span><span class="poster-bulb" style="--left:78%;--top:26px;--bulb:#ff626e;--delay:-.5s;--tilt:-4deg"></span><span class="poster-bulb" style="--left:87%;--top:26px;--bulb:#ffd45f;--delay:-1.1s;--tilt:5deg"></span><span class="poster-bulb" style="--left:96%;--top:26px;--bulb:#6ff0a8;--delay:-.3s;--tilt:-5deg"></span></div>
@@ -1412,12 +1415,19 @@ function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHear
 var POSTER_LOGIN='lena';
 var POSTER_PASSWORD='0000';
 var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
+var POSTER_PASSWORD_KEY='posterAcademy.password.lena';
 (function(){
  var gate=document.getElementById('academyAuthGate');
  var form=document.getElementById('academyAuthForm');
  var msg=document.getElementById('academyAuthMessage');
  var signed=document.getElementById('academySignedInAs');
  var logout=document.getElementById('academySignOut');
+ var changeForm=document.getElementById('academyPasswordChange');
+ var changeToggle=document.getElementById('academyShowPasswordChange');
+ var changeCancel=document.getElementById('academyCancelPasswordChange');
+ var changeMsg=document.getElementById('academyPasswordChangeMessage');
+ function currentPassword(){try{return localStorage.getItem(POSTER_PASSWORD_KEY)||POSTER_PASSWORD;}catch(err){return POSTER_PASSWORD;}}
+ function changeMessage(t,ok){if(changeMsg){changeMsg.textContent=t||'';changeMsg.className='auth-change-message'+(ok?' ok':'');}}
  function message(t,ok){if(!msg)return;msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
  function enter(){
   try{
@@ -1439,9 +1449,25 @@ var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
   ev.preventDefault();
   var login=(document.getElementById('academyAuthEmail').value||'').trim().toLowerCase();
   var password=document.getElementById('academyAuthPassword').value||'';
-  if(login!==POSTER_LOGIN||password!==POSTER_PASSWORD){message('Неправильний логін або пароль. Введіть lena та 0000.',false);return;}
+  if(login!==POSTER_LOGIN||password!==currentPassword()){message('Неправильний логін або пароль.',false);return;}
   message('Вхід успішний ✓',true);
   enter();
+ });
+ if(changeToggle&&changeForm)changeToggle.addEventListener('click',function(){
+  changeForm.hidden=!changeForm.hidden;
+  if(!changeForm.hidden){changeMessage('');var first=document.getElementById('academyCurrentPassword');if(first)first.focus();}
+ });
+ if(changeCancel&&changeForm)changeCancel.addEventListener('click',function(){changeForm.reset();changeForm.hidden=true;changeMessage('');});
+ if(changeForm)changeForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var current=document.getElementById('academyCurrentPassword').value||'';
+  var next=document.getElementById('academyNewPassword').value||'';
+  var confirm=document.getElementById('academyConfirmPassword').value||'';
+  if(current!==currentPassword()){changeMessage('Поточний пароль введено неправильно.',false);return;}
+  if(next.length<4){changeMessage('Новий пароль має містити щонайменше 4 символи.',false);return;}
+  if(next!==confirm){changeMessage('Нові паролі не збігаються.',false);return;}
+  try{localStorage.setItem(POSTER_PASSWORD_KEY,next);}catch(err){changeMessage('Не вдалося зберегти пароль у цьому браузері.',false);return;}
+  changeForm.reset();changeForm.hidden=true;message('Пароль успішно змінено. Тепер увійдіть з новим паролем.',true);
  });
  if(logout)logout.addEventListener('click',function(){
   if(!window.confirm('Вийти з Poster Support Academy?'))return;
