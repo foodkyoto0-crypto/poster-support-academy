@@ -771,7 +771,7 @@ html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#acade
 <div id="academyAuthGate" role="dialog" aria-modal="true" aria-labelledby="academyAuthTitle">
  <div class="auth-card"><div class="auth-mark">П</div><h2 id="academyAuthTitle">Poster Support Academy</h2><p>Особистий кабінет навчання</p>
  <form id="academyAuthForm"><label>Логін<input id="academyAuthEmail" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Введіть логін" required></label><label>Пароль<input id="academyAuthPassword" type="password" autocomplete="current-password" placeholder="Введіть пароль" required></label><button class="auth-submit" id="academyAuthSubmit" type="submit">УВІЙТИ ДО АКАДЕМІЇ</button></form>
- <button class="auth-secondary" id="academyShowPasswordChange" type="button">ЗМІНИТИ ПАРОЛЬ</button>
+ <button class="auth-secondary" id="academyShowPasswordChange" type="button" hidden>ЗМІНИТИ ПАРОЛЬ</button>
  <form id="academyPasswordChange" hidden><label>Поточний пароль<input id="academyCurrentPassword" type="password" autocomplete="current-password" placeholder="Поточний пароль" required></label><label>Новий пароль<input id="academyNewPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Новий пароль (від 4 символів)" required></label><label>Повторіть новий пароль<input id="academyConfirmPassword" type="password" autocomplete="new-password" minlength="4" placeholder="Повторіть новий пароль" required></label><div class="auth-change-actions"><button class="auth-change-save" type="submit">ЗБЕРЕГТИ</button><button class="auth-change-cancel" id="academyCancelPasswordChange" type="button">СКАСУВАТИ</button></div><div id="academyPasswordChangeMessage" class="auth-change-message" role="status" aria-live="polite"></div></form>
  <div id="academyAuthMessage" class="auth-message" role="status" aria-live="polite"></div><div class="auth-foot">Доступ лише для зареєстрованих користувачів</div></div>
 </div>
@@ -1467,6 +1467,7 @@ try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setIt
  var changeToggle=document.getElementById('academyShowPasswordChange');
  var changeCancel=document.getElementById('academyCancelPasswordChange');
  var changeMsg=document.getElementById('academyPasswordChangeMessage');
+ var failedLoginAttempts=0;
  function currentPassword(){try{return localStorage.getItem(POSTER_PASSWORD_KEY)||POSTER_PASSWORD;}catch(err){return POSTER_PASSWORD;}}
  function secondPassword(){try{return localStorage.getItem(POSTER_SECOND_PASSWORD_KEY)||POSTER_SECOND_PASSWORD;}catch(err){return POSTER_SECOND_PASSWORD;}}
  function changeMessage(t,ok){if(changeMsg){changeMsg.textContent=t||'';changeMsg.className='auth-change-message'+(ok?' ok':'');}}
@@ -1492,7 +1493,8 @@ try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setIt
   var login=(loginInput&&loginInput.value||'').trim().toLowerCase();
   var password=passwordInput&&passwordInput.value||'';
   var valid=(login===POSTER_LOGIN&&(password===currentPassword()||password===POSTER_PASSWORD))||(login===POSTER_SECOND_LOGIN&&password===secondPassword());
-  if(!valid){message('Неправильний пароль.',false);return false;}
+  if(!valid){failedLoginAttempts++;message('Неправильний пароль.',false);if(failedLoginAttempts>=3&&changeToggle)changeToggle.hidden=false;return false;}
+  failedLoginAttempts=0;
   message('Вхід успішний ✓',true);
   enter(login);
   return false;
