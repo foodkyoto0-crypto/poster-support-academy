@@ -1409,37 +1409,44 @@ academyInitModules();
 academyRefreshExamGate();
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
 
-/* DEMO LOGIN — відкриті дані у вихідному коді. Не використовувати для приватного/публічного захищеного доступу. */
+/* DEMO LOGIN — відкриті тестові дані у вихідному коді. */
 var POSTER_LOGIN='lena';
 var POSTER_PASSWORD='0000';
 var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
 (function(){
- var gate=document.getElementById('academyAuthGate'),form=document.getElementById('academyAuthForm'),msg=document.getElementById('academyAuthMessage'),submit=document.getElementById('academyAuthSubmit'),signed=document.getElementById('academySignedInAs'),logout=document.getElementById('academySignOut');
- function message(t,ok){msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
- function showGate(t){gate.hidden=false;document.body.classList.remove('academy-auth-ready');if(t)message(t,false);}
+ var gate=document.getElementById('academyAuthGate');
+ var form=document.getElementById('academyAuthForm');
+ var msg=document.getElementById('academyAuthMessage');
+ var signed=document.getElementById('academySignedInAs');
+ var logout=document.getElementById('academySignOut');
+ function message(t,ok){if(!msg)return;msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
  function enter(){
-  var account='lena';
-  var previous='';
-  try{previous=localStorage.getItem(academyCurrentUserKey)||'';localStorage.setItem(academyCurrentUserKey,account);localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');}catch(e){}
-  if(previous.toLowerCase()!==account){location.reload();return;}
-  signed.textContent='Увійшли: lena';
-  gate.hidden=true;
+  try{
+   localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');
+   localStorage.setItem(academyCurrentUserKey,'lena');
+   academyStoragePrefix='posterAcademy.user.lena.';
+  }catch(err){message('Браузер заблокував збереження входу. Дозвольте локальні дані для цього сайту.',false);return;}
+  if(signed)signed.textContent='Увійшли: lena';
+  if(gate)gate.hidden=true;
   document.body.classList.add('academy-auth-ready');
  }
- var isSignedIn=false;
- try{isSignedIn=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';}catch(e){}
- if(isSignedIn){enter();}else{showGate('Введіть логін і пароль для входу.');}
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  var login=document.getElementById('academyAuthEmail').value.trim();
-  var password=document.getElementById('academyAuthPassword').value;
-  if(login===POSTER_LOGIN&&password===POSTER_PASSWORD){message('Вхід успішний.',true);enter();}
-  else{message('Неправильний логін або пароль. Перевірте дані та спробуйте ще раз.',false);}
+ function showLogin(){if(gate)gate.hidden=false;document.body.classList.remove('academy-auth-ready');}
+ var active=false;
+ try{active=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';}catch(err){}
+ if(active)enter();else showLogin();
+ if(form)form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var login=(document.getElementById('academyAuthEmail').value||'').trim().toLowerCase();
+  var password=document.getElementById('academyAuthPassword').value||'';
+  if(login!==POSTER_LOGIN||password!==POSTER_PASSWORD){message('Неправильний логін або пароль. Введіть lena та 0000.',false);return;}
+  message('Вхід успішний ✓',true);
+  enter();
  });
- logout.addEventListener('click',function(){
+ if(logout)logout.addEventListener('click',function(){
   if(!window.confirm('Вийти з Poster Support Academy?'))return;
-  try{localStorage.removeItem(POSTER_DEMO_SESSION_KEY);localStorage.removeItem(academyCurrentUserKey);}catch(e){}
-  location.reload();
+  try{localStorage.removeItem(POSTER_DEMO_SESSION_KEY);localStorage.removeItem(academyCurrentUserKey);}catch(err){}
+  showLogin();
+  message('Ви вийшли з акаунта.',true);
  });
 })();
 </script>
