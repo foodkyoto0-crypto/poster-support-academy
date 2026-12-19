@@ -1312,29 +1312,9 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(academyS
   var w=window.open('','_blank');
   if(!w){alert('Дозвольте відкривати вікна для друку або скористайтеся друком сертифіката.');return;}
   var printable=result.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<input[\s\S]*?>/g,'');
-  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}
-/* Official Poster bot shortcut */
-.poster-bot-launch{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:16px;max-width:1180px;margin:22px auto 26px;padding:21px 24px;border:1px solid rgba(255,196,105,.72);border-radius:20px;background:linear-gradient(110deg,#38240f 0%,#78501d 48%,#34210f 100%);color:#fff7e8;text-decoration:none;box-shadow:0 0 18px rgba(255,177,67,.34),0 0 42px rgba(255,177,67,.18),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;animation:posterBotGlow 2.8s ease-in-out infinite}
-.poster-bot-launch:before{content:"";position:absolute;inset:-60% -30%;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.22) 49%,transparent 60%);transform:translateX(-70%);animation:posterBotShine 4s ease-in-out infinite}
-.poster-bot-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:rgba(255,224,174,.14);border:1px solid rgba(255,222,170,.4);font-size:29px}
-.poster-bot-copy{display:flex;flex-direction:column;gap:4px;text-align:left}
-.poster-bot-copy strong{font-size:clamp(16px,2.5vw,21px);letter-spacing:.055em}
-.poster-bot-copy small{font-size:13px;color:#f5d7aa}
-.poster-bot-arrow{margin-left:auto;font-size:28px;color:#ffcf86}
-.poster-bot-launch:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(255,177,67,.48),0 0 54px rgba(255,177,67,.24)}
-@keyframes posterBotGlow{0%,100%{box-shadow:0 0 14px rgba(255,177,67,.28),0 0 34px rgba(255,177,67,.14),inset 0 1px 0 rgba(255,255,255,.18)}50%{box-shadow:0 0 23px rgba(255,190,91,.48),0 0 52px rgba(255,177,67,.24),inset 0 1px 0 rgba(255,255,255,.22)}}
-@keyframes posterBotShine{0%,35%{transform:translateX(-75%)}75%,100%{transform:translateX(75%)}}
-@media(max-width:760px){.poster-bot-launch{margin:16px 12px 20px;padding:16px 14px;gap:11px;border-radius:16px}.poster-bot-icon{width:46px;height:46px;flex-basis:46px;font-size:25px}.poster-bot-copy small{font-size:11px}.poster-bot-arrow{font-size:23px}}
-@media(prefers-reduced-motion:reduce){.poster-bot-launch,.poster-bot-launch:before{animation:none}}
-
-
-/* iOS Safari: avoid automatic focus zoom on login and password fields */
-#academyAuthGate input,#academyPasswordChange input{font-size:16px!important;line-height:1.35;min-height:48px}
-#academyAuthGate button,#academyUserBar button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
-  w.document.close();
-  w.focus();
-  w.print();
+  w.document.open();
+  w.document.write('<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Результат фінального іспиту</title><style>body{font:16px Arial,sans-serif;padding:28px;color:#17233a}h1{font-size:24px}p{line-height:1.5}</style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'</body></html>');
+  w.document.close();w.focus();w.print();
 }
 var posterKnowledge=[
 {id:'receipt-status',cat:'Чеки та замовлення',title:'Як перевірити статус чека: відкритий чи закритий',keys:'чек статус відкритий закритий оплачений оплата замовлення не закрилось активний',summary:'Відкритий чек ще очікує оплату; закритий — оплату прийнято й замовлення завершене.',ask:['Який номер, час або сума чека?','Чи видно його серед відкритих замовлень на касі?','Чи була фактично прийнята оплата — готівкою або терміналом?','Чи є чек у Статистика → Чеки в адмін-панелі?'],steps:['Перевір статус у статистиці чеків або на касі.','Відкритий чек містить замовлення, але оплата ще не прийнята.','Закритий чек означає, що оплату прийнято.','Для аналізу відкрий деталі чека: склад, спосіб оплати та історію дій.'],reply:'Щоб перевірити ситуацію, підкажіть, будь ласка, приблизний час, суму та номер чека (якщо відомий). Також уточніть, чи приймали оплату на касі та чи відображається замовлення серед відкритих чеків.',warn:'Не проси клієнта повторно оплачувати замовлення, доки не перевірено статус першої оплати.',url:'https://knowledge-base.joinposter.com/uk-ua/what-are-the-receipt-statuses-and-how-to-check-them',source:'Які є статуси чеків та як їх перевірити'},
