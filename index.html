@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Poster Support Academy — навчання чат-менеджера</title>
 <style>
 :root{--bg:#0b1020;--panel:#131b30;--panel2:#1b2741;--text:#edf2ff;--muted:#a9b6d0;--accent:#76a9ff;--good:#62d6a3;--bad:#ff7f91;--line:#2a3858}
@@ -1327,6 +1327,10 @@ function academyGenerateCertificate(){var exam=null;try{exam=JSON.parse(academyS
 @media(max-width:760px){.poster-bot-launch{margin:16px 12px 20px;padding:16px 14px;gap:11px;border-radius:16px}.poster-bot-icon{width:46px;height:46px;flex-basis:46px;font-size:25px}.poster-bot-copy small{font-size:11px}.poster-bot-arrow{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.poster-bot-launch,.poster-bot-launch:before{animation:none}}
 
+
+/* iOS Safari: avoid automatic focus zoom on login and password fields */
+#academyAuthGate input,#academyPasswordChange input{font-size:16px!important;line-height:1.35;min-height:48px}
+#academyAuthGate button,#academyUserBar button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style></head><body><h1>Poster Support Academy — результат іспиту</h1>'+printable+'\n</body></html>');
   w.document.close();
   w.focus();
@@ -1450,11 +1454,10 @@ var POSTER_PASSWORD_KEY='posterAcademy.password.lena';
  function changeMessage(t,ok){if(changeMsg){changeMsg.textContent=t||'';changeMsg.className='auth-change-message'+(ok?' ok':'');}}
  function message(t,ok){if(!msg)return;msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
  function enter(){
-  try{
-   localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');
-   localStorage.setItem(academyCurrentUserKey,'lena');
-   academyStoragePrefix='posterAcademy.user.lena.';
-  }catch(err){message('Браузер заблокував збереження входу. Дозвольте локальні дані для цього сайту.',false);return;}
+  /* Safari may restrict localStorage; do not block the current login session. */
+  try{localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');}catch(err){}
+  try{localStorage.setItem(academyCurrentUserKey,'lena');}catch(err){}
+  academyStoragePrefix='posterAcademy.user.lena.';
   if(signed)signed.textContent='Увійшли: lena';
   if(gate)gate.hidden=true;
   var welcome=document.getElementById('goldenHeartWelcome');
