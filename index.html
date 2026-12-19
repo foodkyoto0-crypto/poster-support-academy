@@ -729,6 +729,11 @@ body:not(.academy-auth-ready){overflow:hidden}#academyAuthGate:not([hidden])~*{p
 @keyframes authEnter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){#academyAuthGate{padding:14px}#academyAuthGate .auth-card{padding:25px 19px;border-radius:19px}#academyUserBar{justify-content:space-between;padding:0 14px}}
 </style>
+<style>
+/* Prevent accidental double-tap zoom on mobile without disabling pinch zoom. */
+html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#academyUserBar button{touch-action:manipulation;-ms-touch-action:manipulation}
+#academyAuthGate .auth-card{transform-origin:center center;max-height:calc(100dvh - 28px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+</style>
 </head><body>
 <div id="academyAuthGate" role="dialog" aria-modal="true" aria-labelledby="academyAuthTitle">
  <div class="auth-card"><div class="auth-mark">П</div><h2 id="academyAuthTitle">Poster Support Academy</h2><p>Особистий кабінет навчання</p>
