@@ -1409,22 +1409,38 @@ academyInitModules();
 academyRefreshExamGate();
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
 
-/* Supabase Auth: configure these two public project values before enabling sign-in. */
-var POSTER_SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-var POSTER_SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_PUBLIC_KEY';
-/* Username-to-email mapping is completed after the Supabase account is created. */
-var POSTER_LENA_AUTH_EMAIL='';
+/* DEMO LOGIN — відкриті дані у вихідному коді. Не використовувати для приватного/публічного захищеного доступу. */
+var POSTER_LOGIN='lena';
+var POSTER_PASSWORD='0000';
+var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
 (function(){
  var gate=document.getElementById('academyAuthGate'),form=document.getElementById('academyAuthForm'),msg=document.getElementById('academyAuthMessage'),submit=document.getElementById('academyAuthSubmit'),signed=document.getElementById('academySignedInAs'),logout=document.getElementById('academySignOut');
  function message(t,ok){msg.textContent=t||'';msg.className='auth-message'+(ok?' ok':'');}
  function showGate(t){gate.hidden=false;document.body.classList.remove('academy-auth-ready');if(t)message(t,false);}
- function enter(user){var email=(user.email||'Користувач').toLowerCase();var previous='';try{previous=localStorage.getItem(academyCurrentUserKey)||'';localStorage.setItem(academyCurrentUserKey,email);}catch(e){}if(previous.toLowerCase()!==email){location.reload();return;}signed.textContent='Увійшли: '+(user.email||'користувач');gate.hidden=true;document.body.classList.add('academy-auth-ready');}
- if(!window.supabase||!window.supabase.createClient){showGate('Не вдалося завантажити модуль авторизації. Перевірте підключення до інтернету.');return;}
- if(POSTER_SUPABASE_URL.indexOf('YOUR_')===0||POSTER_SUPABASE_ANON_KEY.indexOf('YOUR_')===0){showGate('Авторизація підготовлена. Додайте URL проєкту Supabase та публічний ключ у налаштуваннях index.html.');return;}
- var client=window.supabase.createClient(POSTER_SUPABASE_URL,POSTER_SUPABASE_ANON_KEY);
- client.auth.getSession().then(function(r){if(r.data&&r.data.session)enter(r.data.session.user);else showGate('Введіть особисті дані для входу.');}).catch(function(){showGate('Не вдалося перевірити сесію. Спробуйте ще раз.');});
- form.addEventListener('submit',function(e){e.preventDefault();var login=document.getElementById('academyAuthEmail').value.trim(),password=document.getElementById('academyAuthPassword').value;if(!login||!password)return;var email=login.indexOf('@')>=0?login:(login.toLowerCase()==='lena'?POSTER_LENA_AUTH_EMAIL:'');if(!email){message('Логін не налаштований. Для входу за логіном lena потрібно прив’язати його до облікового запису.');return;}submit.disabled=true;submit.textContent='ПЕРЕВІРЯЄМО…';message('');client.auth.signInWithPassword({email:email,password:password}).then(function(r){if(r.error)throw r.error;enter(r.data.user);}).catch(function(err){message(err&&err.message==='Invalid login credentials'?'Неправильний логін або пароль. Перевірте дані та спробуйте ще раз.':'Не вдалося увійти. Перевірте дані або налаштування Supabase.');}).finally(function(){submit.disabled=false;submit.textContent='УВІЙТИ ДО АКАДЕМІЇ';});});
- logout.addEventListener('click',function(){if(!window.confirm('Вийти з Poster Support Academy?'))return;client.auth.signOut().finally(function(){try{localStorage.removeItem(academyCurrentUserKey);}catch(e){}location.reload();});});
+ function enter(){
+  var account='lena';
+  var previous='';
+  try{previous=localStorage.getItem(academyCurrentUserKey)||'';localStorage.setItem(academyCurrentUserKey,account);localStorage.setItem(POSTER_DEMO_SESSION_KEY,'1');}catch(e){}
+  if(previous.toLowerCase()!==account){location.reload();return;}
+  signed.textContent='Увійшли: lena';
+  gate.hidden=true;
+  document.body.classList.add('academy-auth-ready');
+ }
+ var isSignedIn=false;
+ try{isSignedIn=localStorage.getItem(POSTER_DEMO_SESSION_KEY)==='1';}catch(e){}
+ if(isSignedIn){enter();}else{showGate('Введіть логін і пароль для входу.');}
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var login=document.getElementById('academyAuthEmail').value.trim();
+  var password=document.getElementById('academyAuthPassword').value;
+  if(login===POSTER_LOGIN&&password===POSTER_PASSWORD){message('Вхід успішний.',true);enter();}
+  else{message('Неправильний логін або пароль. Перевірте дані та спробуйте ще раз.',false);}
+ });
+ logout.addEventListener('click',function(){
+  if(!window.confirm('Вийти з Poster Support Academy?'))return;
+  try{localStorage.removeItem(POSTER_DEMO_SESSION_KEY);localStorage.removeItem(academyCurrentUserKey);}catch(e){}
+  location.reload();
+ });
 })();
 </script>
 </body></html>
