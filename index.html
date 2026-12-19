@@ -208,6 +208,38 @@ header h1{
 @media(prefers-reduced-motion:reduce){
   header h1{animation:none!important;opacity:1!important;transform:none!important}
 }
+
+/* Official Poster bot — prominent responsive glowing button */
+.poster-bot-launch{
+  position:relative;isolation:isolate;
+  display:flex;align-items:center;justify-content:center;gap:15px;
+  width:min( min(920px, calc(100% - 32px)), 920px);
+  min-height:82px;margin:22px auto 16px;padding:17px 24px;
+  overflow:hidden;text-decoration:none!important;
+  color:#fff8e9!important;
+  background:linear-gradient(110deg,#6f4315 0%,#bd7928 24%,#f2c36b 50%,#bd7928 76%,#704416 100%);
+  background-size:220% 100%;
+  border:1px solid rgba(255,220,151,.85);border-radius:20px;
+  box-shadow:0 0 0 1px rgba(255,197,91,.18),0 10px 28px rgba(0,0,0,.34),0 0 26px rgba(238,174,76,.27);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  animation:posterBotShimmer 5s ease-in-out infinite,posterBotGlow 3s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.poster-bot-launch:before{content:"";position:absolute;inset:1px;border-radius:19px;border:1px solid rgba(255,246,220,.24);pointer-events:none;z-index:-1}
+.poster-bot-launch:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:posterBotSweep 4.8s ease-in-out infinite;pointer-events:none}
+.poster-bot-launch:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 0 0 1px rgba(255,220,151,.3),0 14px 34px rgba(0,0,0,.4),0 0 34px rgba(238,174,76,.38)}
+.poster-bot-launch:active{transform:scale(.985)}
+.poster-bot-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:rgba(27,21,13,.28);border:1px solid rgba(255,245,218,.35);font-size:29px;box-shadow:inset 0 1px 8px rgba(255,255,255,.12)}
+.poster-bot-copy{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left}
+.poster-bot-copy strong{font-size:clamp(15px,2.4vw,19px);font-weight:900;letter-spacing:.075em;line-height:1.2;text-shadow:0 2px 8px rgba(43,25,5,.38)}
+.poster-bot-copy small{font-size:13px;line-height:1.35;color:#fff0d3}
+.poster-bot-arrow{margin-left:auto;flex:0 0 auto;font-size:27px;font-weight:800;color:#fff5df;text-shadow:0 2px 8px rgba(43,25,5,.4)}
+@keyframes posterBotShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes posterBotGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,197,91,.16),0 10px 28px rgba(0,0,0,.32),0 0 18px rgba(238,174,76,.2)}50%{box-shadow:0 0 0 1px rgba(255,197,91,.25),0 10px 30px rgba(0,0,0,.34),0 0 29px rgba(238,174,76,.34)}}
+@keyframes posterBotSweep{0%,18%{left:-38%}55%,100%{left:125%}}
+@media(max-width:600px){.poster-bot-launch{width:calc(100% - 24px);min-height:76px;margin:15px auto 12px;padding:13px 14px;gap:11px;border-radius:16px}.poster-bot-icon{width:43px;height:43px;flex-basis:43px;font-size:26px;border-radius:13px}.poster-bot-copy strong{font-size:14px;letter-spacing:.035em}.poster-bot-copy small{font-size:11px}.poster-bot-arrow{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.poster-bot-launch,.poster-bot-launch:after{animation:none;transition:none}}
+
 </style><style>.academy-choice{position:relative;z-index:1;display:block;width:100%;min-height:46px;margin:9px 0;padding:13px 14px;text-align:left;white-space:normal;line-height:1.45;touch-action:manipulation;-webkit-appearance:none;appearance:none;pointer-events:auto}.academy-choice.correct{background:#14513e!important;border:2px solid #62d6a3!important;color:#effff8!important}.academy-choice.wrong{background:#642f39!important;border:2px solid #ff7f91!important;color:#fff!important}.academy-choice:disabled{opacity:1;cursor:default}.academy-choice:focus-visible{outline:3px solid #76a9ff;outline-offset:2px}</style><style>.exam-actions{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(110,140,190,.08)}.exam-actions button{flex:1 1 220px;min-height:52px;margin:0!important;padding:14px 18px!important;border-radius:12px!important;font-weight:700;white-space:normal;line-height:1.35}.exam-actions .exam-print-button{background:#245b91!important;border:1px solid #4b8dca!important;color:#fff!important}.exam-actions .exam-retry-button{background:#176348!important;border:1px solid #36a77d!important;color:#fff!important}.exam-actions-certificate{padding:0;border:0;background:transparent;margin:10px 0}.exam-actions-certificate button{flex:1 1 100%}@media(max-width:520px){.exam-actions{display:grid;grid-template-columns:1fr;gap:12px}.exam-actions button{width:100%;min-height:54px}}</style><style id="poster-brand-refresh">
 /* POSTER PREMIUM NIGHT — unified dark visual system */
 :root{color-scheme:dark;--bg:#090b10;--panel:#111720;--panel2:#171f2b;--text:#f4f6f8;--muted:#9ca8b7;--accent:#f2a23a;--good:#55d6a2;--bad:#ff7185;--line:#2b3542;--poster-shadow:0 18px 48px rgba(0,0,0,.28)}
@@ -768,7 +800,7 @@ html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#acade
 
 <header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster Support Academy для Золотенької</span></h1><div class="poster-hat-decor" aria-hidden="true"><span class="poster-santa-hat"><i></i></span><span class="poster-santa-hat second"><i></i></span></div><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <a class="poster-bot-launch" href="https://zolotenka.joinposter.com/manage/postie?url=/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити офіційний бот Poster">
-  <span class="poster-bot-icon" aria-hidden="true">✦</span>
+  <span class="poster-bot-icon" aria-hidden="true">🤖</span>
   <span class="poster-bot-copy"><strong>ОФІЦІЙНИЙ БОТ POSTER</strong><small>Натисни, щоб перейти до бота підтримки Poster</small></span>
   <span class="poster-bot-arrow" aria-hidden="true">↗</span>
 </a>
