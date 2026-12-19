@@ -1405,8 +1405,7 @@ function setKnowledgeCategory(c){
 
 function academyInitModules(){initKnowledge();academyRenderParallel();academyRenderDiag();academyRenderReplies();academyRenderGlossary();academyRenderManager();}
 
-academyInitModules();
-academyRefreshExamGate();
+
 function closeGoldenHeartWelcome(){var modal=document.getElementById('goldenHeartWelcome');if(modal){modal.style.opacity='0';modal.style.pointerEvents='none';setTimeout(function(){if(modal&&modal.parentNode)modal.parentNode.removeChild(modal);},180);}}
 
 /* DEMO LOGIN — відкриті тестові дані у вихідному коді. */
@@ -1449,5 +1448,8 @@ var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
   message('Ви вийшли з акаунта.',true);
  });
 })();
+
+// Навчальні модулі запускаються лише після підключення обробника входу.
+try { academyInitModules(); academyRefreshExamGate(); } catch (err) { console.error('Academy initialization error:', err); }
 </script>
 </body></html>
