@@ -1427,6 +1427,8 @@ var POSTER_DEMO_SESSION_KEY='posterAcademyDemoSignedIn';
   }catch(err){message('Браузер заблокував збереження входу. Дозвольте локальні дані для цього сайту.',false);return;}
   if(signed)signed.textContent='Увійшли: lena';
   if(gate)gate.hidden=true;
+  var welcome=document.getElementById('goldenHeartWelcome');
+  if(welcome&&welcome.parentNode)welcome.parentNode.removeChild(welcome);
   document.body.classList.add('academy-auth-ready');
  }
  function showLogin(){if(gate)gate.hidden=false;document.body.classList.remove('academy-auth-ready');}
