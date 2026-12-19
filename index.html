@@ -1490,7 +1490,7 @@ try{if(localStorage.getItem(POSTER_PASSWORD_RESET_KEY)!=='1'){localStorage.setIt
   var login=(loginInput&&loginInput.value||'').trim().toLowerCase();
   var password=passwordInput&&passwordInput.value||'';
   if(login!==POSTER_LOGIN||(password!==currentPassword()&&password!==POSTER_PASSWORD)){
-   message('Неправильний логін або пароль. Перевір логін lena та пароль 0000.',false);
+   message('Неправильний пароль.',false);
    return false;
   }
   message('Вхід успішний ✓',true);
