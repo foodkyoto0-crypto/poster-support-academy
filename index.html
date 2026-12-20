@@ -240,6 +240,10 @@ header h1{
 @media(max-width:600px){.poster-bot-launch{width:calc(100% - 24px);min-height:76px;margin:15px auto 12px;padding:13px 14px;gap:11px;border-radius:16px}.poster-bot-icon{width:43px;height:43px;flex-basis:43px;font-size:26px;border-radius:13px}.poster-bot-copy strong{font-size:14px;letter-spacing:.035em}.poster-bot-copy small{font-size:11px}.poster-bot-arrow{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.poster-bot-launch,.poster-bot-launch:after{animation:none;transition:none}}
 
+
+/* Прибрано декоративні шапочки з шапки сайту; мобільний відступ повернуто. */
+.poster-hat-decor,.poster-santa-hat{display:none!important}
+@media(max-width:760px){header{padding-top:23px!important}}
 </style><style>.academy-choice{position:relative;z-index:1;display:block;width:100%;min-height:46px;margin:9px 0;padding:13px 14px;text-align:left;white-space:normal;line-height:1.45;touch-action:manipulation;-webkit-appearance:none;appearance:none;pointer-events:auto}.academy-choice.correct{background:#14513e!important;border:2px solid #62d6a3!important;color:#effff8!important}.academy-choice.wrong{background:#642f39!important;border:2px solid #ff7f91!important;color:#fff!important}.academy-choice:disabled{opacity:1;cursor:default}.academy-choice:focus-visible{outline:3px solid #76a9ff;outline-offset:2px}</style><style>.exam-actions{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(110,140,190,.08)}.exam-actions button{flex:1 1 220px;min-height:52px;margin:0!important;padding:14px 18px!important;border-radius:12px!important;font-weight:700;white-space:normal;line-height:1.35}.exam-actions .exam-print-button{background:#245b91!important;border:1px solid #4b8dca!important;color:#fff!important}.exam-actions .exam-retry-button{background:#176348!important;border:1px solid #36a77d!important;color:#fff!important}.exam-actions-certificate{padding:0;border:0;background:transparent;margin:10px 0}.exam-actions-certificate button{flex:1 1 100%}@media(max-width:520px){.exam-actions{display:grid;grid-template-columns:1fr;gap:12px}.exam-actions button{width:100%;min-height:54px}}</style><style id="poster-brand-refresh">
 /* POSTER PREMIUM NIGHT — unified dark visual system */
 :root{color-scheme:dark;--bg:#090b10;--panel:#111720;--panel2:#171f2b;--text:#f4f6f8;--muted:#9ca8b7;--accent:#f2a23a;--good:#55d6a2;--bad:#ff7185;--line:#2b3542;--poster-shadow:0 18px 48px rgba(0,0,0,.28)}
@@ -798,7 +802,7 @@ html,body,#academyAuthGate,#academyAuthGate button,#academyAuthGate input,#acade
  <span style="--x:97%;--size:9px;--duration:21s;--delay:-9s;--drift:15px">❄</span>
 </div>
 
-<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster тренажер</span></h1><div class="poster-hat-decor" aria-hidden="true"><span class="poster-santa-hat"><i></i></span><span class="poster-santa-hat second"><i></i></span></div><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
+<header><div class="wrap" style="padding:0 16px"><h1><span class="poster-logo-mark" role="img" aria-label="Poster"><b class="poster-logo-letter">P</b></span><span class="poster-title-text">Poster тренажер</span></h1><p>Навчання чат-менеджера підтримки з нуля: теорія, діагностика, тести та симуляції складних звернень.</p></div></header>
 <a class="poster-bot-launch" href="https://zolotenka.joinposter.com/manage/postie?url=/" target="_blank" rel="noopener noreferrer" aria-label="Відкрити офіційний бот Poster">
   <span class="poster-bot-icon" aria-hidden="true">🤖</span>
   <span class="poster-bot-copy"><strong>ОФІЦІЙНИЙ БОТ POSTER</strong><small>Натисни, щоб перейти до бота підтримки Poster</small></span>
